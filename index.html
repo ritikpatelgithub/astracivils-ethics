@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ethics, Integrity & Aptitude | UPSC GS Paper IV Platform</title>
+<meta name="description" content="Premium UPSC GS Paper IV Ethics platform — structured concepts, case studies, quiz engine, revision mode and progress tracking."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>"/>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<header class="topnav">
+  <div class="topnav-logo" onclick="location.href='index.html'">
+    <div class="logo-icon">⚖️</div>
+    <div class="logo-text">Ethics <span class="logo-sub">GS Paper IV</span></div>
+  </div>
+  <nav class="topnav-links">
+    <a class="tnav-link always" href="index.html">🏠 Home</a>
+    <a class="tnav-link" href="quiz.html">❓ Quiz</a>
+    <a class="tnav-link" href="revision.html">📝 Revision</a>
+    <a class="tnav-link" href="pages/case-studies.html">📋 Case Studies</a>
+    <a class="tnav-link" href="pages/moral-thinkers.html">📜 Thinkers</a>
+    <a class="tnav-link" href="pages/probity-governance.html">🔍 Probity</a>
+  </nav>
+  <div class="topnav-actions">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics…"/>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <button class="topbar-btn" id="themeBtn" title="Toggle theme">☀️</button>
+    <button class="topbar-btn menu-btn" id="menuBtn" title="Topics">☰</button>
+  </div>
+</header>
+
+<!-- MOBILE OVERLAY -->
+<div class="tp-overlay" id="tpOverlay"></div>
+
+<!-- PAGE SHELL -->
+<div class="page-shell">
+
+  <!-- LEFT TOPICS PANEL -->
+  <aside class="topics-panel" id="topicsPanel">
+    <div class="tp-section-label">📚 Topics</div>
+    <a class="tp-link" href="pages/ethics-human-interface.html"><span class="tp-icon">⚖️</span>Ethics & Human Interface</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="ethics-human-interface" style="width:0%"></div></div>
+    <a class="tp-link" href="pages/human-values.html"><span class="tp-icon">💎</span>Human Values</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="human-values" style="width:0%"></div></div>
+    <a class="tp-link" href="pages/attitude.html"><span class="tp-icon">🧭</span>Attitude</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="attitude" style="width:0%"></div></div>
+    <a class="tp-link" href="pages/aptitude-foundational.html"><span class="tp-icon">🏛️</span>Aptitude & Foundational Values</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="aptitude-foundational" style="width:0%"></div></div>
+    <a class="tp-link" href="pages/emotional-intelligence.html"><span class="tp-icon">🧠</span>Emotional Intelligence</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="emotional-intelligence" style="width:0%"></div></div>
+    <a class="tp-link" href="pages/moral-thinkers.html"><span class="tp-icon">📜</span>Moral Thinkers</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="moral-thinkers" style="width:0%"></div></div>
+    <a class="tp-link" href="pages/public-service-values.html"><span class="tp-icon">🎯</span>Public Service Values</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="public-service-values" style="width:0%"></div></div>
+    <a class="tp-link" href="pages/probity-governance.html"><span class="tp-icon">🔍</span>Probity in Governance</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="probity-governance" style="width:0%"></div></div>
+    <a class="tp-link" href="pages/case-studies.html"><span class="tp-icon">📋</span>Case Studies</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="case-studies" style="width:0%"></div></div>
+    <div class="tp-footer">
+      <div class="overall-progress"><span>Overall Progress</span><span id="overallPct">0%</span></div>
+      <div class="overall-bar"><div class="overall-fill" style="width:0%"></div></div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="content-area">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-tag">✨ UPSC GS Paper IV — Premium Platform</div>
+        <h1>Master <span>Ethics &</span><br>Integrity for Mains</h1>
+        <p class="hero-sub">Structured concepts, case studies, and answer-writing frameworks designed for top UPSC Mains performance. Every topic is Mains-ready.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="val"><span class="count-up" data-target="9">0</span></div><div class="lbl">Core Topics</div></div>
+          <div class="hero-stat"><div class="val"><span class="count-up" data-target="12">0</span></div><div class="lbl">Case Studies</div></div>
+          <div class="hero-stat"><div class="val"><span class="count-up" data-target="20">0</span></div><div class="lbl">Quiz Questions</div></div>
+          <div class="hero-stat"><div class="val"><span class="count-up" data-target="22">0</span></div><div class="lbl">Flashcards</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK STATS -->
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-icon" style="background:hsla(250,70%,60%,0.15)">📚</div><div><div class="stat-val gradient-text">9</div><div class="stat-lbl">Topic Modules</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:hsla(165,70%,48%,0.15)">📋</div><div><div class="stat-val" style="color:var(--accent)">12</div><div class="stat-lbl">Case Studies</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:hsla(35,90%,58%,0.15)">❓</div><div><div class="stat-val" style="color:var(--accent2)">20</div><div class="stat-lbl">MCQ Questions</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:hsla(280,65%,55%,0.15)">🃏</div><div><div class="stat-val" style="color:hsl(280,65%,70%)">22</div><div class="stat-lbl">Flashcards</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:hsla(0,70%,55%,0.15)">✍️</div><div><div class="stat-val" style="color:var(--danger)">9</div><div class="stat-lbl">Mains Formats</div></div></div>
+    </div>
+
+    <!-- TOPIC CARDS -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">📚 Core <span>Topics</span></div>
+        <span class="see-all" onclick="window.location.href='pages/ethics-human-interface.html'">Start Learning ›</span>
+      </div>
+      <div class="topic-grid">
+        <div class="topic-card" onclick="location.href='pages/ethics-human-interface.html'" style="--card-color-a:hsl(250,70%,55%);--card-color-b:hsl(200,70%,55%)">
+          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(250,70%,60%,0.15)">⚖️</div><button class="card-bookmark" data-bookmark="ethics-human-interface" data-bookmark-title="Ethics & Human Interface">★</button></div>
+          <div><div class="card-title">Ethics & Human Interface</div><div class="card-desc">Nature of ethics, determinants of ethical conduct, moral intuition, moral reasoning</div></div>
+          <div class="card-meta"><span>📖 18 sub-topics</span><span>⏱ ~60 min</span></div>
+          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="ethics-human-interface" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
+        </div>
+        <div class="topic-card" onclick="location.href='pages/human-values.html'" style="--card-color-a:hsl(165,70%,45%);--card-color-b:hsl(200,70%,50%)">
+          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(165,70%,45%,0.15)">💎</div><button class="card-bookmark" data-bookmark="human-values" data-bookmark-title="Human Values">★</button></div>
+          <div><div class="card-title">Human Values</div><div class="card-desc">Role of family, society & educational institutions in value inculcation</div></div>
+          <div class="card-meta"><span>📖 15 sub-topics</span><span>⏱ ~50 min</span></div>
+          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="human-values" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
+        </div>
+        <div class="topic-card" onclick="location.href='pages/attitude.html'" style="--card-color-a:hsl(35,85%,55%);--card-color-b:hsl(15,80%,55%)">
+          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(35,85%,55%,0.15)">🧭</div><button class="card-bookmark" data-bookmark="attitude" data-bookmark-title="Attitude">★</button></div>
+          <div><div class="card-title">Attitude</div><div class="card-desc">Content, structure, ABC model, attitude change, prejudice & discrimination</div></div>
+          <div class="card-meta"><span>📖 14 sub-topics</span><span>⏱ ~45 min</span></div>
+          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="attitude" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
+        </div>
+        <div class="topic-card" onclick="location.href='pages/aptitude-foundational.html'" style="--card-color-a:hsl(280,65%,55%);--card-color-b:hsl(320,65%,55%)">
+          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(280,65%,55%,0.15)">🏛️</div><button class="card-bookmark" data-bookmark="aptitude-foundational" data-bookmark-title="Aptitude & Foundational Values">★</button></div>
+          <div><div class="card-title">Aptitude & Foundational Values</div><div class="card-desc">Civil services aptitude, tolerance, compassion, code of ethics in administration</div></div>
+          <div class="card-meta"><span>📖 16 sub-topics</span><span>⏱ ~55 min</span></div>
+          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="aptitude-foundational" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
+        </div>
+        <div class="topic-card" onclick="location.href='pages/emotional-intelligence.html'" style="--card-color-a:hsl(195,75%,48%);--card-color-b:hsl(165,70%,45%)">
+          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(195,75%,48%,0.15)">🧠</div><button class="card-bookmark" data-bookmark="emotional-intelligence" data-bookmark-title="Emotional Intelligence">★</button></div>
+          <div><div class="card-title">Emotional Intelligence</div><div class="card-desc">Goleman's model, MSCEIT, EI in governance, self-awareness & empathy</div></div>
+          <div class="card-meta"><span>📖 12 sub-topics</span><span>⏱ ~40 min</span></div>
+          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="emotional-intelligence" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
+        </div>
+        <div class="topic-card" onclick="location.href='pages/moral-thinkers.html'" style="--card-color-a:hsl(45,85%,55%);--card-color-b:hsl(30,80%,52%)">
+          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(45,85%,55%,0.15)">📜</div><button class="card-bookmark" data-bookmark="moral-thinkers" data-bookmark-title="Moral Thinkers">★</button></div>
+          <div><div class="card-title">Moral Thinkers & Philosophers</div><div class="card-desc">Gandhi, Kant, Mill, Aristotle, Kautilya, Rawls — contributions & quotes</div></div>
+          <div class="card-meta"><span>📖 20 sub-topics</span><span>⏱ ~70 min</span></div>
+          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="moral-thinkers" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
+        </div>
+        <div class="topic-card" onclick="location.href='pages/public-service-values.html'" style="--card-color-a:hsl(145,65%,45%);--card-color-b:hsl(175,65%,45%)">
+          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(145,65%,45%,0.15)">🎯</div><button class="card-bookmark" data-bookmark="public-service-values" data-bookmark-title="Public Service Values">★</button></div>
+          <div><div class="card-title">Public Service Values</div><div class="card-desc">Integrity, impartiality, compassion, tolerance, dedication to public service</div></div>
+          <div class="card-meta"><span>📖 14 sub-topics</span><span>⏱ ~50 min</span></div>
+          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="public-service-values" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
+        </div>
+        <div class="topic-card" onclick="location.href='pages/probity-governance.html'" style="--card-color-a:hsl(0,70%,55%);--card-color-b:hsl(25,75%,55%)">
+          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(0,70%,55%,0.15)">🔍</div><button class="card-bookmark" data-bookmark="probity-governance" data-bookmark-title="Probity in Governance">★</button></div>
+          <div><div class="card-title">Probity in Governance</div><div class="card-desc">RTI, whistleblowing, conflict of interest, citizen's charter, codes of conduct</div></div>
+          <div class="card-meta"><span>📖 16 sub-topics</span><span>⏱ ~55 min</span></div>
+          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="probity-governance" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
+        </div>
+        <div class="topic-card" onclick="location.href='pages/case-studies.html'" style="--card-color-a:hsl(220,70%,58%);--card-color-b:hsl(250,70%,58%)">
+          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(220,70%,58%,0.15)">📋</div><button class="card-bookmark" data-bookmark="case-studies" data-bookmark-title="Case Studies">★</button></div>
+          <div><div class="card-title">Case Studies</div><div class="card-desc">12 UPSC-style ethical dilemmas with full stakeholder analysis and best solutions</div></div>
+          <div class="card-meta"><span>📖 12 cases</span><span>⏱ ~90 min</span></div>
+          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="case-studies" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK TOOLS -->
+    <section class="section" style="padding-top:0">
+      <div class="section-header"><div class="section-title">⚡ Quick <span>Tools</span></div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+        <div class="stat-card" style="cursor:pointer;flex-direction:column;align-items:flex-start;gap:10px" onclick="location.href='quiz.html'">
+          <div style="font-size:2rem">❓</div><div><div class="font-bold">Ethics Quiz</div><div class="text-small text-muted">20 MCQs · Timed · With explanations</div></div>
+          <button class="btn btn-primary btn-sm">Start Quiz →</button>
+        </div>
+        <div class="stat-card" style="cursor:pointer;flex-direction:column;align-items:flex-start;gap:10px" onclick="location.href='revision.html'">
+          <div style="font-size:2rem">📝</div><div><div class="font-bold">Revision Mode</div><div class="text-small text-muted">One-pagers · Flashcards · Mind Maps</div></div>
+          <button class="btn btn-secondary btn-sm">Revise Now →</button>
+        </div>
+        <div class="stat-card" style="cursor:pointer;flex-direction:column;align-items:flex-start;gap:10px" onclick="location.href='pages/case-studies.html'">
+          <div style="font-size:2rem">📋</div><div><div class="font-bold">Case Studies</div><div class="text-small text-muted">12 dilemmas with best solutions</div></div>
+          <button class="btn btn-ghost btn-sm">Practice →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKMARKS -->
+    <section class="section" style="padding-top:0">
+      <div class="section-header"><div class="section-title">🔖 Your <span>Bookmarks</span></div></div>
+      <div class="panel-card"><div id="bookmarkList"><p class="text-muted text-small">No bookmarks yet. Click ★ on any topic card.</p></div></div>
+    </section>
+    <div style="height:40px"></div>
+
+  </main><!-- end content-area -->
+</div><!-- end page-shell -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="data/content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

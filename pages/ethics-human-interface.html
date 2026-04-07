@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ethics & Human Interface | UPSC GS Paper IV</title>
+<link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+<header class="topnav">
+  <div class="topnav-logo" onclick="location.href='../index.html'">
+    <div class="logo-icon">⚖️</div>
+    <div class="logo-text">Ethics <span class="logo-sub">GS IV</span></div>
+  </div>
+  <nav class="topnav-links">
+    <a class="tnav-link always" href="../index.html">🏠 Home</a>
+    <a class="tnav-link" href="../quiz.html">❓ Quiz</a>
+    <a class="tnav-link" href="../revision.html">📝 Revision</a>
+    <a class="tnav-link" href="case-studies.html">📋 Cases</a>
+    <a class="tnav-link" href="moral-thinkers.html">📜 Thinkers</a>
+  </nav>
+  <div class="topnav-actions">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search…"/>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <button class="topbar-btn" id="themeBtn">☀️</button>
+    <button class="topbar-btn menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<div class="tp-overlay" id="tpOverlay"></div>
+<div class="page-shell">
+  <aside class="topics-panel" id="topicsPanel">
+    <div class="tp-section-label">📚 Topics</div>
+    <a class="tp-link" href="ethics-human-interface.html"><span class="tp-icon">⚖️</span>Ethics & Human Interface</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="ethics-human-interface" style="width:0%"></div></div>
+    <a class="tp-link" href="human-values.html"><span class="tp-icon">💎</span>Human Values</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="human-values" style="width:0%"></div></div>
+    <a class="tp-link" href="attitude.html"><span class="tp-icon">🧭</span>Attitude</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="attitude" style="width:0%"></div></div>
+    <a class="tp-link" href="aptitude-foundational.html"><span class="tp-icon">🏛️</span>Aptitude & Foundational Values</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="aptitude-foundational" style="width:0%"></div></div>
+    <a class="tp-link" href="emotional-intelligence.html"><span class="tp-icon">🧠</span>Emotional Intelligence</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="emotional-intelligence" style="width:0%"></div></div>
+    <a class="tp-link" href="moral-thinkers.html"><span class="tp-icon">📜</span>Moral Thinkers</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="moral-thinkers" style="width:0%"></div></div>
+    <a class="tp-link" href="public-service-values.html"><span class="tp-icon">🎯</span>Public Service Values</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="public-service-values" style="width:0%"></div></div>
+    <a class="tp-link" href="probity-governance.html"><span class="tp-icon">🔍</span>Probity in Governance</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="probity-governance" style="width:0%"></div></div>
+    <a class="tp-link" href="case-studies.html"><span class="tp-icon">📋</span>Case Studies</a>
+    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="case-studies" style="width:0%"></div></div>
+    <div class="tp-footer">
+      <div class="overall-progress"><span>Overall</span><span id="overallPct">0%</span></div>
+      <div class="overall-bar"><div class="overall-fill" style="width:0%"></div></div>
+    </div>
+  </aside>
+
+  <main class="content-area">
+    <div class="page-hero" style="--hero-glow:hsla(250,70%,60%,0.14)">
+      <div class="breadcrumb"><a href="../index.html">Home</a> › <span>Ethics & Human Interface</span></div>
+      <h1>⚖️ Ethics & Human Interface</h1>
+      <p class="page-hero-sub">Nature, determinants, and consequences of ethics in human actions. Moral intuition vs. reasoning. Kohlberg's stages.</p>
+      <div class="page-hero-tags"><span class="tag">GS Paper IV</span><span class="tag green">Foundation Topic</span><span class="tag amber">High Weightage</span></div>
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" data-mark-complete="ethics-human-interface">✓ Mark Complete</button>
+        <button class="btn btn-ghost btn-sm" data-bookmark="ethics-human-interface" data-bookmark-title="Ethics & Human Interface">★ Bookmark</button>
+      </div>
+    </div>
+    <div class="content-grid">
+      <div class="main-col">
+        <div class="content-block">
+          <div class="block-header"><div class="block-num">1</div><div class="block-icon">📌</div><div class="block-title">Definition</div></div>
+          <div class="block-body">
+            <div class="definition-box">
+              <strong>Ethics</strong> (from Greek <em>ethos</em> — character/custom) is the systematic study of moral principles that govern a person's behaviour and the conduct of activities. It distinguishes right from wrong, good from evil, and just from unjust.<br><br>
+              Ethics at the human interface means that every human decision and action has a moral dimension — we cannot separate what we do from who we are.
+            </div>
+          </div>
+        </div>
+        <div class="content-block">
+          <div class="block-header"><div class="block-num">2</div><div class="block-icon">💡</div><div class="block-title">Explanation</div></div>
+          <div class="block-body">
+            <ul class="styled-list">
+              <li><strong>Ethics vs Law:</strong> Law is the minimum standard of behaviour enforced externally; ethics is the higher standard chosen internally. Law can be unjust; ethics provides the benchmark to critique unjust laws.</li>
+              <li><strong>Ethics vs Morality:</strong> Morality refers to personal codes of right and wrong (often culturally rooted); Ethics is the philosophical/systematic study and justification of moral claims.</li>
+              <li><strong>3 Branches:</strong> Normative ethics (what ought to be done), Meta-ethics (nature of moral claims), Applied ethics (specific dilemmas).</li>
+              <li><strong>Determinants of Ethics:</strong> Family upbringing, religion, culture, education, peer groups, media, and lived experience all shape ethical disposition.</li>
+              <li><strong>Role of Conscience:</strong> Inner moral compass — even when rules are silent, conscience guides. A civil servant of integrity acts rightly even when unobserved.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="content-block">
+          <div class="block-header"><div class="block-num">3</div><div class="block-icon">🔑</div><div class="block-title">Key Concepts</div></div>
+          <div class="block-body">
+            <div class="keywords-wrap mb-20">
+              <span class="keyword-pill primary">Teleology</span><span class="keyword-pill primary">Deontology</span><span class="keyword-pill primary">Virtue Ethics</span><span class="keyword-pill accent">Kohlberg's Stages</span><span class="keyword-pill accent">Moral Intuition</span><span class="keyword-pill">Conscience</span><span class="keyword-pill">Moral Reasoning</span><span class="keyword-pill">Dharma</span><span class="keyword-pill">Ahimsa</span><span class="keyword-pill">Karma</span>
+            </div>
+            <div class="example-grid">
+              <div class="example-item"><div class="example-label">Teleological (Consequentialist)</div><div class="example-text">The rightness of an action depends on its outcome. Mill's Utilitarianism: "Greatest happiness for the greatest number." UPSC: Justifying a welfare policy by its net positive outcomes.</div></div>
+              <div class="example-item"><div class="example-label">Deontological (Duty-Based)</div><div class="example-text">Kant: Actions are right or wrong in themselves, regardless of outcomes. "Act only by that maxim which you can will to be a universal law." Absolute duty — don't lie even to save a life.</div></div>
+              <div class="example-item"><div class="example-label">Virtue Ethics (Character-Based)</div><div class="example-text">Aristotle: Right action flows from a virtuous character. Cultivate virtues (courage, honesty, justice) as habits. "Excellence is not an act but a habit." Civil servant as virtue exemplar.</div></div>
+              <div class="example-item admin"><div class="example-label">Kohlberg's Moral Development</div><div class="example-text">Stage 1-2: Pre-conventional (fear/self-interest). Stage 3-4: Conventional (approval/law). Stage 5-6: Post-conventional (social contract/universal ethics ★). A civil servant must operate at Stage 5-6.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="content-block">
+          <div class="block-header"><div class="block-num">4</div><div class="block-icon">🌍</div><div class="block-title">Examples</div></div>
+          <div class="block-body">
+            <div class="example-grid">
+              <div class="example-item"><div class="example-label">Ethics vs Law</div><div class="example-text">The Nuremberg Trials (1945) established that "following orders" is not an ethical defence — soldiers who followed Nazi laws were still held morally and legally responsible. Ethics overrides unjust law.</div></div>
+              <div class="example-item"><div class="example-label">Ethical Relativism vs Universalism</div><div class="example-text">Female genital mutilation is culturally justified by some communities — but universal ethics (human dignity, bodily autonomy) provides an external critique independent of culture. UPSC: Article 17 banning untouchability.</div></div>
+              <div class="example-item admin"><div class="example-label">Administrative — Moral Courage</div><div class="example-text">IAS T.N. Seshan reformed the Election Commission by enforcing the Model Code of Conduct — acting from principled ethics (post-conventional level) rather than conventional approval or institutional loyalty.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="content-block">
+          <div class="block-header"><div class="block-num">5</div><div class="block-icon">📋</div><div class="block-title">Case Study Angle</div></div>
+          <div class="block-body">
+            <div class="case-angle-box">
+              <div class="angle-title">How This Topic Appears in Case Studies</div>
+              <ul class="styled-list">
+                <li><strong>Ethics vs Law conflict:</strong> When legal action is unjust — do you follow the rule or your ethical principle? UPSC tests moral autonomy.</li>
+                <li><strong>Moral intuition vs reasoning:</strong> When "something feels wrong" but no rule is broken — how do you act?</li>
+                <li><strong>Competing ethical frameworks:</strong> Consequentialism says "save 10 by sacrificing 1" — deontology says "no." Which applies when?</li>
+                <li><strong>Kohlberg Stage test:</strong> Your institution pressures you to stay silent. Conventional loyalty (Stage 4) vs. universal ethics (Stage 6)?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="content-block">
+          <div class="block-header"><div class="block-num">6</div><div class="block-icon">✍️</div><div class="block-title">Mains Answer Format</div></div>
+          <div class="block-body">
+            <div class="mains-format">
+              <div class="mains-part intro"><div class="mains-part-label">📝 Introduction</div><p>Aristotle observed that "the unexamined life is not worth living." Ethics is that examination — the continuous interrogation of our actions against the highest standards of what it means to be moral, just, and humane. For a civil servant, ethics is not optional philosophy; it is the operational code of governance.</p></div>
+              <div class="mains-part body"><div class="mains-part-label">📌 Body</div><ul>
+                <li><strong>Nature of Ethics:</strong> Ethics is the science of the ideal human character and its translation into conduct. It distinguishes the "is" from the "ought."</li>
+                <li><strong>Ethics vs Law:</strong> Law codifies minimum ethical standards; ethics aspires beyond law. Unjust laws (apartheid, untouchability) reveal that law can be an instrument of oppression.</li>
+                <li><strong>Three Frameworks:</strong> Teleology (outcomes), Deontology (duty), Virtue Ethics (character) — each illuminates a different dimension of moral action.</li>
+                <li><strong>Kohlberg's Stages:</strong> Post-conventional ethics (Stages 5-6) — the ability to critique unjust rules using universal principles — is the mark of genuine ethical maturity in a civil servant.</li>
+                <li><strong>Conscience:</strong> Conscience is the inner moral law — Kant's practical reason — that operates even in rule-free zones. A public servant with a strong conscience needs fewer rules.</li>
+              </ul></div>
+              <div class="mains-part conclusion"><div class="mains-part-label">✅ Conclusion</div><p>Dr. Martin Luther King Jr. wrote: "One has a moral responsibility to disobey unjust laws." This is the highest expression of ethical engagement — where conscience, reason, and courage converge to do what is right, not merely what is legal. Civil servants who internalize this are not just officials; they are guardians of constitutional values.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="content-block">
+          <div class="block-header"><div class="block-num">7</div><div class="block-icon">🧠</div><div class="block-title">Thinkers & Quotes</div></div>
+          <div class="block-body">
+            <div class="thinker-grid">
+              <div class="thinker-card"><div class="thinker-name">Aristotle</div><div class="thinker-quote">"We are what we repeatedly do. Excellence, then, is not an act but a habit." — Virtue is cultivated through repeated ethical choices, not occasional heroics.</div></div>
+              <div class="thinker-card"><div class="thinker-name">Immanuel Kant</div><div class="thinker-quote">"Act only by that maxim which you can at the same time will to be a universal law." — The Categorical Imperative: consistency and universalisability are the tests of moral action.</div></div>
+              <div class="thinker-card"><div class="thinker-name">Lawrence Kohlberg</div><div class="thinker-quote">6-stage theory of moral development. Post-conventional ethics (Stages 5-6) represents genuine moral autonomy — acting from universal principles, not merely social approval.</div></div>
+              <div class="thinker-card"><div class="thinker-name">Bhagavad Gita</div><div class="thinker-quote">"Let right deeds be thy motive, not the fruit that comes from them." — Nishkama Karma: the ethical ideal of duty without attachment to outcomes.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="content-block">
+          <div class="block-header"><div class="block-num">8</div><div class="block-icon">🗺️</div><div class="block-title">Diagram</div></div>
+          <div class="block-body">
+            <div class="diagram-box"><span class="highlight">ETHICS — FRAMEWORK OVERVIEW</span>
+
+<span class="accent">NORMATIVE ETHICS</span> (What to do?)
+├── Teleology → Outcomes-based (Mill, Bentham)
+├── Deontology → Duty-based (Kant)
+└── Virtue Ethics → Character-based (Aristotle)
+
+<span class="accent2">KOHLBERG'S 6 STAGES</span>
+Pre-conventional: Stage 1 (fear) → Stage 2 (self-interest)
+Conventional:     Stage 3 (approval) → Stage 4 (law/order)
+Post-conventional: Stage 5 (social contract) → <span class="highlight">Stage 6 (universal ethics) ★</span>
+
+<span class="highlight">ETHICS vs LAW</span>
+Law = minimum external standard (enforced)
+Ethics = higher internal standard (chosen)
+Unjust Law → Ethics provides the critique
+
+<span class="accent">CONSCIENCE</span> = Inner moral compass = operates in rule-free zones</div>
+          </div>
+        </div>
+      </div>
+      <div class="right-panel">
+        <div class="panel-card">
+          <div class="panel-title"><span class="icon">💡</span> Key Takeaways</div>
+          <ul class="styled-list"><li>Ethics = systematic study of moral right/wrong</li><li>3 Frameworks: Teleology, Deontology, Virtue</li><li>Ethics > Law: Law is minimum; Ethics is aspiration</li><li>Kohlberg Stage 6 = universal ethical principles</li><li>Conscience = inner guide when rules are silent</li></ul>
+        </div>
+        <div class="panel-card">
+          <div class="panel-title"><span class="icon">🎯</span> PYQ Connections</div>
+          <ul class="styled-list dot"><li>UPSC 2013: Ethics vs Law distinction</li><li>UPSC 2015: Role of conscience in ethics</li><li>UPSC 2016: Kohlberg moral development</li><li>UPSC 2019: Moral intuition vs reasoning</li><li>UPSC 2021: Nishkama Karma and ethics</li></ul>
+        </div>
+        <div class="panel-card">
+          <div class="panel-title"><span class="icon">⚡</span> Next Topics</div>
+          <div class="quick-links">
+            <div class="quick-link" onclick="location.href='human-values.html'"><span class="ql-icon">💎</span><span>Human Values</span><span class="ql-arrow">›</span></div>
+            <div class="quick-link" onclick="location.href='attitude.html'"><span class="ql-icon">🧭</span><span>Attitude</span><span class="ql-arrow">›</span></div>
+            <div class="quick-link" onclick="location.href='../quiz.html'"><span class="ql-icon">❓</span><span>Take Quiz</span><span class="ql-arrow">›</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../data/content.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

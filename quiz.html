@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ethics Quiz Engine | UPSC GS Paper IV</title>
+<meta name="description" content="20-question UPSC Ethics MCQ quiz with timer, explanations, and score tracking. Test your GS Paper IV preparation."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-icon">⚖️</div><div><div class="logo-text">Ethics Platform</div><div class="logo-sub">UPSC GS Paper IV</div></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Navigation</div>
+    <div class="nav-item" data-href="index.html"><span class="nav-icon">🏠</span> Dashboard</div>
+    <div class="nav-item active"><span class="nav-icon">❓</span> Quiz Engine</div>
+    <div class="nav-item" data-href="revision.html"><span class="nav-icon">📝</span> Revision Mode</div>
+    <div class="nav-section-label" style="margin-top:8px">Topics</div>
+    <div class="nav-item" data-href="pages/ethics-human-interface.html"><span class="nav-icon">⚖️</span> Ethics & Human Interface</div>
+    <div class="nav-item" data-href="pages/human-values.html"><span class="nav-icon">💎</span> Human Values</div>
+    <div class="nav-item" data-href="pages/attitude.html"><span class="nav-icon">🧭</span> Attitude</div>
+    <div class="nav-item" data-href="pages/emotional-intelligence.html"><span class="nav-icon">🧠</span> Emotional Intelligence</div>
+    <div class="nav-item" data-href="pages/moral-thinkers.html"><span class="nav-icon">📜</span> Moral Thinkers</div>
+    <div class="nav-item" data-href="pages/probity-governance.html"><span class="nav-icon">🔍</span> Probity in Governance</div>
+    <div class="nav-item" data-href="pages/case-studies.html"><span class="nav-icon">📋</span> Case Studies</div>
+  </nav>
+  <div class="sidebar-footer"><div class="overall-progress"><span>Overall Progress</span><span id="overallPct">0%</span></div><div class="overall-bar"><div class="overall-fill"></div></div></div>
+</aside>
+
+<header class="topbar">
+  <button class="topbar-btn menu-btn" id="menuBtn">☰</button>
+  <div class="topbar-title">Ethics <span>Quiz Engine</span></div>
+  <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…"/><div class="search-results" id="searchResults"></div></div>
+  <button class="topbar-btn" id="themeBtn">☀️</button>
+</header>
+
+<main class="main-content">
+  <div class="page-hero" style="--hero-glow:hsla(250,70%,60%,0.12);padding-bottom:28px">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <span>Quiz Engine</span></div>
+    <h1>❓ Ethics Quiz Engine</h1>
+    <p class="page-hero-sub">20 MCQs covering all GS Paper IV topics. 45-second timer per question. Full explanations after each answer.</p>
+    <div class="page-hero-tags">
+      <span class="tag">20 Questions</span>
+      <span class="tag green">With Explanations</span>
+      <span class="tag amber">45s Timer</span>
+    </div>
+  </div>
+
+  <!-- SCORE HISTORY -->
+  <div style="padding:24px 40px 0" id="scoreHistoryWrap">
+    <div class="panel-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px" id="scoreHistory">
+      <div style="font-size:0.9rem;font-weight:700">📊 Past Scores</div>
+      <div id="pastScoresList" style="display:flex;gap:8px;flex-wrap:wrap;font-size:0.75rem;color:var(--text2)">Loading…</div>
+      <button class="btn btn-primary btn-sm" onclick="document.getElementById('quizContainer').scrollIntoView({behavior:'smooth'})">Start Quiz ↓</button>
+    </div>
+  </div>
+
+  <!-- TIPS BOX -->
+  <div style="padding:16px 40px 0">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
+      <div class="stat-card"><div class="stat-icon" style="background:hsla(250,70%,60%,0.15)">⏱</div><div><div class="stat-val gradient-text">45s</div><div class="stat-lbl">Per Question</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:hsla(165,70%,48%,0.15)">✅</div><div><div class="stat-val" style="color:var(--accent)">20</div><div class="stat-lbl">Total Questions</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:hsla(35,90%,58%,0.15)">💡</div><div><div class="stat-val" style="color:var(--accent2)">100%</div><div class="stat-lbl">Explanations</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:hsla(280,65%,55%,0.15)">📈</div><div><div class="stat-val" style="color:hsl(280,65%,70%)">Auto</div><div class="stat-lbl">Score Saved</div></div></div>
+    </div>
+  </div>
+
+  <!-- QUIZ CONTAINER -->
+  <div class="quiz-shell">
+    <div id="quizContainer" style="min-height:400px">
+      <!-- Injected by app.js -->
+      <div style="text-align:center;padding:60px 20px;color:var(--text2)">
+        <div style="font-size:3rem;margin-bottom:16px">⏳</div>
+        <div style="font-size:1rem">Loading quiz…</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:40px"></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="data/content.js"></script>
+<script src="app.js"></script>
+<script>
+  // Load past scores
+  const scores = JSON.parse(localStorage.getItem('ethics-quiz-scores') || '[]');
+  const list = document.getElementById('pastScoresList');
+  if (list) {
+    if (scores.length === 0) {
+      list.textContent = 'No attempts yet — take your first quiz!';
+    } else {
+      list.innerHTML = scores.slice(-5).reverse().map(s =>
+        `<span style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-full);padding:3px 10px">
+          ${s.date}: <strong style="color:${s.pct>=70?'var(--accent)':s.pct>=50?'var(--accent2)':'var(--danger)'}">${s.pct}%</strong>
+        </span>`
+      ).join('');
+    }
+  }
+</script>
+</body>
+</html>
