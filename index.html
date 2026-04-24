@@ -1,195 +1,899 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Ethics, Integrity & Aptitude | UPSC GS Paper IV Platform</title>
-<meta name="description" content="Premium UPSC GS Paper IV Ethics platform — structured concepts, case studies, quiz engine, revision mode and progress tracking."/>
-<link rel="stylesheet" href="style.css"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethics IQ — Master Ethics, Integrity & Aptitude for UPSC GS Paper IV</title>
+  <meta name="description" content="A premium UPSC GS Paper IV learning platform with case studies, moral thinkers, PYQs, model answers, and quizzes for Ethics, Integrity & Aptitude." />
+  <meta name="keywords" content="UPSC Ethics, GS Paper 4, Integrity, Aptitude, Case Studies, Moral Thinkers, UPSC Preparation" />
+  <meta property="og:title" content="Ethics IQ — UPSC GS Paper IV" />
+  <meta property="og:description" content="Premium UPSC Ethics learning platform" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Reading Progress Bar -->
+  <style>
+    #reading-progress {
+      position: fixed; top: 0; left: 0; height: 3px; z-index: 9999;
+      background: linear-gradient(90deg, #2451a3, #c9a227);
+      width: 0%; transition: width 0.1s linear;
+    }
+  </style>
 </head>
 <body>
 
-<!-- TOP NAV -->
-<header class="topnav">
-  <div class="topnav-logo" onclick="location.href='index.html'">
-    <div class="logo-icon">⚖️</div>
-    <div class="logo-text">Ethics <span class="logo-sub">GS Paper IV</span></div>
-  </div>
-  <nav class="topnav-links">
-    <a class="tnav-link always" href="index.html">🏠 Home</a>
-    <a class="tnav-link" href="quiz.html">❓ Quiz</a>
-    <a class="tnav-link" href="revision.html">📝 Revision</a>
-    <a class="tnav-link" href="pages/case-studies.html">📋 Case Studies</a>
-    <a class="tnav-link" href="pages/moral-thinkers.html">📜 Thinkers</a>
-    <a class="tnav-link" href="pages/probity-governance.html">🔍 Probity</a>
-  </nav>
-  <div class="topnav-actions">
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="text" class="search-input" id="searchInput" placeholder="Search topics…"/>
-      <div class="search-results" id="searchResults"></div>
+<!-- Reading Progress -->
+<div id="reading-progress"></div>
+
+<!-- ════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="navbar-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo" aria-label="Ethics IQ Home">
+        <div class="nav-logo-icon" aria-hidden="true">⚖</div>
+        <div class="nav-logo-text">Ethics<span>IQ</span></div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="nav-links" role="menubar">
+        <a href="index.html"            class="nav-link active" role="menuitem" data-section="hero">Home</a>
+        <a href="ethics-interface.html" class="nav-link" role="menuitem">Ethics</a>
+        <a href="attitude.html"         class="nav-link" role="menuitem">Attitude</a>
+        <a href="aptitude.html"         class="nav-link" role="menuitem">Aptitude</a>
+        <a href="ei.html"               class="nav-link" role="menuitem">Emotional IQ</a>
+        <a href="thinkers.html"         class="nav-link" role="menuitem">Thinkers</a>
+        <a href="governance.html"       class="nav-link" role="menuitem">Governance</a>
+        <a href="case-studies.html"     class="nav-link" role="menuitem">Cases</a>
+        <a href="quiz.html"             class="nav-link" role="menuitem">Quiz</a>
+      </div>
+
+      <!-- Search -->
+      <div class="nav-search" role="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" placeholder="Search topics…" aria-label="Search topics" id="nav-search-input" />
+      </div>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="quiz.html" class="btn btn-primary btn-sm" id="start-quiz-nav" style="display:none">Take Quiz</a>
+        <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
-    <button class="topbar-btn" id="themeBtn" title="Toggle theme">☀️</button>
-    <button class="topbar-btn menu-btn" id="menuBtn" title="Topics">☰</button>
   </div>
-</header>
+</nav>
 
-<!-- MOBILE OVERLAY -->
-<div class="tp-overlay" id="tpOverlay"></div>
+<!-- Mobile Nav -->
+<div class="mobile-nav" role="dialog" aria-label="Mobile navigation">
+  <a href="index.html"            class="nav-link">🏠 Home</a>
+  <a href="ethics-interface.html" class="nav-link">⚖️ Ethics & Human Interface</a>
+  <a href="attitude.html"         class="nav-link">🧠 Attitude</a>
+  <a href="aptitude.html"         class="nav-link">🌟 Aptitude & Foundational Values</a>
+  <a href="ei.html"               class="nav-link">❤️ Emotional Intelligence</a>
+  <a href="thinkers.html"         class="nav-link">💡 Moral Thinkers</a>
+  <a href="governance.html"       class="nav-link">🏛️ Governance & Probity</a>
+  <a href="case-studies.html"     class="nav-link">📋 Case Studies</a>
+  <a href="quiz.html"             class="nav-link">✏️ Quiz</a>
+  <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-color)">
+    <button class="theme-toggle" style="width:100%;border-radius:12px;height:44px" aria-label="Toggle theme">Toggle Theme</button>
+  </div>
+</div>
 
-<!-- PAGE SHELL -->
-<div class="page-shell">
+<!-- ════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════ -->
+<section id="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-bg-blob hero-bg-blob-1"></div>
+    <div class="hero-bg-blob hero-bg-blob-2"></div>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-grid">
 
-  <!-- LEFT TOPICS PANEL -->
-  <aside class="topics-panel" id="topicsPanel">
-    <div class="tp-section-label">📚 Topics</div>
-    <a class="tp-link" href="pages/ethics-human-interface.html"><span class="tp-icon">⚖️</span>Ethics & Human Interface</a>
-    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="ethics-human-interface" style="width:0%"></div></div>
-    <a class="tp-link" href="pages/human-values.html"><span class="tp-icon">💎</span>Human Values</a>
-    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="human-values" style="width:0%"></div></div>
-    <a class="tp-link" href="pages/attitude.html"><span class="tp-icon">🧭</span>Attitude</a>
-    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="attitude" style="width:0%"></div></div>
-    <a class="tp-link" href="pages/aptitude-foundational.html"><span class="tp-icon">🏛️</span>Aptitude & Foundational Values</a>
-    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="aptitude-foundational" style="width:0%"></div></div>
-    <a class="tp-link" href="pages/emotional-intelligence.html"><span class="tp-icon">🧠</span>Emotional Intelligence</a>
-    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="emotional-intelligence" style="width:0%"></div></div>
-    <a class="tp-link" href="pages/moral-thinkers.html"><span class="tp-icon">📜</span>Moral Thinkers</a>
-    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="moral-thinkers" style="width:0%"></div></div>
-    <a class="tp-link" href="pages/public-service-values.html"><span class="tp-icon">🎯</span>Public Service Values</a>
-    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="public-service-values" style="width:0%"></div></div>
-    <a class="tp-link" href="pages/probity-governance.html"><span class="tp-icon">🔍</span>Probity in Governance</a>
-    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="probity-governance" style="width:0%"></div></div>
-    <a class="tp-link" href="pages/case-studies.html"><span class="tp-icon">📋</span>Case Studies</a>
-    <div class="tp-progress"><div class="tp-progress-fill" data-nav-topic="case-studies" style="width:0%"></div></div>
-    <div class="tp-footer">
-      <div class="overall-progress"><span>Overall Progress</span><span id="overallPct">0%</span></div>
-      <div class="overall-bar"><div class="overall-fill" style="width:0%"></div></div>
-    </div>
-  </aside>
-
-  <!-- MAIN CONTENT AREA -->
-  <main class="content-area">
-
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-content">
-        <div class="hero-tag">✨ UPSC GS Paper IV — Premium Platform</div>
-        <h1>Master <span>Ethics &</span><br>Integrity for Mains</h1>
-        <p class="hero-sub">Structured concepts, case studies, and answer-writing frameworks designed for top UPSC Mains performance. Every topic is Mains-ready.</p>
+      <!-- Left: Text -->
+      <div>
+        <div class="hero-label">
+          <span class="section-label"><span class="dot"></span> UPSC GS Paper IV</span>
+        </div>
+        <h1 class="hero-title" id="hero-title">
+          Master <span class="gradient-text">Ethics, Integrity</span><br/>& Aptitude for UPSC
+        </h1>
+        <p class="hero-desc">
+          India's most comprehensive Ethics learning platform. Understand concepts deeply, master case studies, learn from moral thinkers, and strengthen your answer writing — all in one place.
+        </p>
+        <div class="hero-actions">
+          <a href="ethics-interface.html" class="btn btn-primary btn-lg" id="start-learning-btn">
+            <span>Start Learning</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="case-studies.html" class="btn btn-outline btn-lg" id="case-studies-btn">📋 Case Studies</a>
+        </div>
         <div class="hero-stats">
-          <div class="hero-stat"><div class="val"><span class="count-up" data-target="9">0</span></div><div class="lbl">Core Topics</div></div>
-          <div class="hero-stat"><div class="val"><span class="count-up" data-target="12">0</span></div><div class="lbl">Case Studies</div></div>
-          <div class="hero-stat"><div class="val"><span class="count-up" data-target="20">0</span></div><div class="lbl">Quiz Questions</div></div>
-          <div class="hero-stat"><div class="val"><span class="count-up" data-target="22">0</span></div><div class="lbl">Flashcards</div></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num counter-num" data-target="9" data-suffix="+">9+</div>
+            <div class="hero-stat-label">Core Topics</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num counter-num" data-target="50" data-suffix="+">50+</div>
+            <div class="hero-stat-label">Case Studies</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num counter-num" data-target="120" data-suffix="+">120+</div>
+            <div class="hero-stat-label">PYQs</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num counter-num" data-target="30" data-suffix="+">30+</div>
+            <div class="hero-stat-label">Thinkers</div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- QUICK STATS -->
-    <div class="stats-row">
-      <div class="stat-card"><div class="stat-icon" style="background:hsla(250,70%,60%,0.15)">📚</div><div><div class="stat-val gradient-text">9</div><div class="stat-lbl">Topic Modules</div></div></div>
-      <div class="stat-card"><div class="stat-icon" style="background:hsla(165,70%,48%,0.15)">📋</div><div><div class="stat-val" style="color:var(--accent)">12</div><div class="stat-lbl">Case Studies</div></div></div>
-      <div class="stat-card"><div class="stat-icon" style="background:hsla(35,90%,58%,0.15)">❓</div><div><div class="stat-val" style="color:var(--accent2)">20</div><div class="stat-lbl">MCQ Questions</div></div></div>
-      <div class="stat-card"><div class="stat-icon" style="background:hsla(280,65%,55%,0.15)">🃏</div><div><div class="stat-val" style="color:hsl(280,65%,70%)">22</div><div class="stat-lbl">Flashcards</div></div></div>
-      <div class="stat-card"><div class="stat-icon" style="background:hsla(0,70%,55%,0.15)">✍️</div><div><div class="stat-val" style="color:var(--danger)">9</div><div class="stat-lbl">Mains Formats</div></div></div>
+      <!-- Right: Visual Cards -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="hero-card-icon icon-blue">⚖️</div>
+            <div>
+              <div class="hero-card-title">Your Learning Progress</div>
+              <div class="hero-card-text">Keep going — you're doing great!</div>
+            </div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill overall-fill" style="width:35%"></div>
+          </div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:6px"><span class="overall-pct">35%</span> completed</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="hero-card">
+            <div class="hero-card-icon icon-gold">📚</div>
+            <div style="margin-top:10px;font-size:0.95rem;font-weight:700">Case Studies</div>
+            <div class="hero-card-text">50+ real dilemmas</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-icon icon-purple">💡</div>
+            <div style="margin-top:10px;font-size:0.95rem;font-weight:700">Thinkers</div>
+            <div class="hero-card-text">Gandhi, Kant & more</div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="hero-card-icon icon-green">✅</div>
+            <div>
+              <div class="hero-card-title">Last Studied</div>
+              <div class="hero-card-text">Emotional Intelligence — EI Models</div>
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <div class="badge badge-gold">📝 Resume Learning →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FEATURES STRIP
+════════════════════════════════════════════ -->
+<div class="features-strip" aria-label="Platform features">
+  <div class="container">
+    <div class="features-strip-grid">
+      <div class="feature-item"><span class="feature-item-icon">⚖️</span> Ethics Concepts</div>
+      <div class="feature-item"><span class="feature-item-icon">📋</span> Case Studies</div>
+      <div class="feature-item"><span class="feature-item-icon">💡</span> Moral Thinkers</div>
+      <div class="feature-item"><span class="feature-item-icon">📝</span> PYQ Practice</div>
+      <div class="feature-item"><span class="feature-item-icon">🏆</span> Model Answers</div>
+      <div class="feature-item"><span class="feature-item-icon">📊</span> Progress Tracker</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     CORE TOPICS SECTION
+════════════════════════════════════════════ -->
+<section id="topics" class="section" aria-labelledby="topics-title">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-label"><span class="dot"></span> Complete Syllabus</div>
+      <h2 class="section-title" id="topics-title">All UPSC Ethics Topics</h2>
+      <p class="section-subtitle">Covering the entire GS Paper IV syllabus with in-depth explanations, examples, and answer frameworks.</p>
     </div>
 
-    <!-- TOPIC CARDS -->
-    <section class="section">
-      <div class="section-header">
-        <div class="section-title">📚 Core <span>Topics</span></div>
-        <span class="see-all" onclick="window.location.href='pages/ethics-human-interface.html'">Start Learning ›</span>
+    <!-- Search Filter -->
+    <div style="max-width:480px;margin:0 auto 40px;display:flex;gap:12px;align-items:center">
+      <div style="flex:1;display:flex;align-items:center;gap:8px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:50px;padding:10px 18px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted)" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" style="flex:1;border:none;background:none;outline:none;font-size:0.9rem;color:var(--text-primary);font-family:inherit" placeholder="Filter topics…" class="search-input" aria-label="Filter topics" id="topics-search" />
       </div>
-      <div class="topic-grid">
-        <div class="topic-card" onclick="location.href='pages/ethics-human-interface.html'" style="--card-color-a:hsl(250,70%,55%);--card-color-b:hsl(200,70%,55%)">
-          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(250,70%,60%,0.15)">⚖️</div><button class="card-bookmark" data-bookmark="ethics-human-interface" data-bookmark-title="Ethics & Human Interface">★</button></div>
-          <div><div class="card-title">Ethics & Human Interface</div><div class="card-desc">Nature of ethics, determinants of ethical conduct, moral intuition, moral reasoning</div></div>
-          <div class="card-meta"><span>📖 18 sub-topics</span><span>⏱ ~60 min</span></div>
-          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="ethics-human-interface" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
+    </div>
+
+    <div class="topics-grid" id="topics-grid">
+
+      <!-- Topic 1: Ethics & Human Interface -->
+      <div class="topic-card fade-up" data-search="ethics human interface values morality dimensions determinants">
+        <div class="topic-card-num">Topic 01</div>
+        <div class="topic-card-icon">⚖️</div>
+        <h3 class="topic-card-title">Ethics & Human Interface</h3>
+        <p class="topic-card-desc">Essence, determinants, and consequences of ethics. Dimensions and the role of family, society, and educational institutions.</p>
+        <div class="topic-card-tags">
+          <span class="badge badge-blue">Core</span>
+          <span class="badge badge-gold">High Weightage</span>
         </div>
-        <div class="topic-card" onclick="location.href='pages/human-values.html'" style="--card-color-a:hsl(165,70%,45%);--card-color-b:hsl(200,70%,50%)">
-          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(165,70%,45%,0.15)">💎</div><button class="card-bookmark" data-bookmark="human-values" data-bookmark-title="Human Values">★</button></div>
-          <div><div class="card-title">Human Values</div><div class="card-desc">Role of family, society & educational institutions in value inculcation</div></div>
-          <div class="card-meta"><span>📖 15 sub-topics</span><span>⏱ ~50 min</span></div>
-          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="human-values" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
-        </div>
-        <div class="topic-card" onclick="location.href='pages/attitude.html'" style="--card-color-a:hsl(35,85%,55%);--card-color-b:hsl(15,80%,55%)">
-          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(35,85%,55%,0.15)">🧭</div><button class="card-bookmark" data-bookmark="attitude" data-bookmark-title="Attitude">★</button></div>
-          <div><div class="card-title">Attitude</div><div class="card-desc">Content, structure, ABC model, attitude change, prejudice & discrimination</div></div>
-          <div class="card-meta"><span>📖 14 sub-topics</span><span>⏱ ~45 min</span></div>
-          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="attitude" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
-        </div>
-        <div class="topic-card" onclick="location.href='pages/aptitude-foundational.html'" style="--card-color-a:hsl(280,65%,55%);--card-color-b:hsl(320,65%,55%)">
-          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(280,65%,55%,0.15)">🏛️</div><button class="card-bookmark" data-bookmark="aptitude-foundational" data-bookmark-title="Aptitude & Foundational Values">★</button></div>
-          <div><div class="card-title">Aptitude & Foundational Values</div><div class="card-desc">Civil services aptitude, tolerance, compassion, code of ethics in administration</div></div>
-          <div class="card-meta"><span>📖 16 sub-topics</span><span>⏱ ~55 min</span></div>
-          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="aptitude-foundational" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
-        </div>
-        <div class="topic-card" onclick="location.href='pages/emotional-intelligence.html'" style="--card-color-a:hsl(195,75%,48%);--card-color-b:hsl(165,70%,45%)">
-          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(195,75%,48%,0.15)">🧠</div><button class="card-bookmark" data-bookmark="emotional-intelligence" data-bookmark-title="Emotional Intelligence">★</button></div>
-          <div><div class="card-title">Emotional Intelligence</div><div class="card-desc">Goleman's model, MSCEIT, EI in governance, self-awareness & empathy</div></div>
-          <div class="card-meta"><span>📖 12 sub-topics</span><span>⏱ ~40 min</span></div>
-          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="emotional-intelligence" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
-        </div>
-        <div class="topic-card" onclick="location.href='pages/moral-thinkers.html'" style="--card-color-a:hsl(45,85%,55%);--card-color-b:hsl(30,80%,52%)">
-          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(45,85%,55%,0.15)">📜</div><button class="card-bookmark" data-bookmark="moral-thinkers" data-bookmark-title="Moral Thinkers">★</button></div>
-          <div><div class="card-title">Moral Thinkers & Philosophers</div><div class="card-desc">Gandhi, Kant, Mill, Aristotle, Kautilya, Rawls — contributions & quotes</div></div>
-          <div class="card-meta"><span>📖 20 sub-topics</span><span>⏱ ~70 min</span></div>
-          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="moral-thinkers" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
-        </div>
-        <div class="topic-card" onclick="location.href='pages/public-service-values.html'" style="--card-color-a:hsl(145,65%,45%);--card-color-b:hsl(175,65%,45%)">
-          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(145,65%,45%,0.15)">🎯</div><button class="card-bookmark" data-bookmark="public-service-values" data-bookmark-title="Public Service Values">★</button></div>
-          <div><div class="card-title">Public Service Values</div><div class="card-desc">Integrity, impartiality, compassion, tolerance, dedication to public service</div></div>
-          <div class="card-meta"><span>📖 14 sub-topics</span><span>⏱ ~50 min</span></div>
-          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="public-service-values" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
-        </div>
-        <div class="topic-card" onclick="location.href='pages/probity-governance.html'" style="--card-color-a:hsl(0,70%,55%);--card-color-b:hsl(25,75%,55%)">
-          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(0,70%,55%,0.15)">🔍</div><button class="card-bookmark" data-bookmark="probity-governance" data-bookmark-title="Probity in Governance">★</button></div>
-          <div><div class="card-title">Probity in Governance</div><div class="card-desc">RTI, whistleblowing, conflict of interest, citizen's charter, codes of conduct</div></div>
-          <div class="card-meta"><span>📖 16 sub-topics</span><span>⏱ ~55 min</span></div>
-          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="probity-governance" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
-        </div>
-        <div class="topic-card" onclick="location.href='pages/case-studies.html'" style="--card-color-a:hsl(220,70%,58%);--card-color-b:hsl(250,70%,58%)">
-          <div class="card-top"><div class="card-icon-wrap" style="background:hsla(220,70%,58%,0.15)">📋</div><button class="card-bookmark" data-bookmark="case-studies" data-bookmark-title="Case Studies">★</button></div>
-          <div><div class="card-title">Case Studies</div><div class="card-desc">12 UPSC-style ethical dilemmas with full stakeholder analysis and best solutions</div></div>
-          <div class="card-meta"><span>📖 12 cases</span><span>⏱ ~90 min</span></div>
-          <div class="card-progress"><div class="card-progress-bar"><div class="card-progress-fill" data-progress-topic="case-studies" style="width:0%"></div></div><div class="card-progress-label"><span>Progress</span><span class="pct-label">0%</span></div></div>
+        <div class="topic-card-footer">
+          <a href="ethics-interface.html" class="topic-card-link">
+            Explore
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;color:var(--text-muted)">
+              <input type="checkbox" class="topic-checkbox" data-topic="ethics-interface" style="accent-color:var(--accent-blue-light)" /> Done
+            </label>
+            <button class="bookmark-btn" data-bookmark="ethics-interface" aria-label="Bookmark Ethics Interface" title="Bookmark">🔖</button>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- QUICK TOOLS -->
-    <section class="section" style="padding-top:0">
-      <div class="section-header"><div class="section-title">⚡ Quick <span>Tools</span></div></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-        <div class="stat-card" style="cursor:pointer;flex-direction:column;align-items:flex-start;gap:10px" onclick="location.href='quiz.html'">
-          <div style="font-size:2rem">❓</div><div><div class="font-bold">Ethics Quiz</div><div class="text-small text-muted">20 MCQs · Timed · With explanations</div></div>
-          <button class="btn btn-primary btn-sm">Start Quiz →</button>
+      <!-- Topic 2: Attitude -->
+      <div class="topic-card fade-up" data-search="attitude structure types moral political persuasion social influence">
+        <div class="topic-card-num">Topic 02</div>
+        <div class="topic-card-icon">🧠</div>
+        <h3 class="topic-card-title">Attitude</h3>
+        <p class="topic-card-desc">Structure, types, functions, and social influence on attitude. Moral and political attitudes in governance contexts.</p>
+        <div class="topic-card-tags">
+          <span class="badge badge-blue">Psychology</span>
+          <span class="badge badge-gold">High Weightage</span>
         </div>
-        <div class="stat-card" style="cursor:pointer;flex-direction:column;align-items:flex-start;gap:10px" onclick="location.href='revision.html'">
-          <div style="font-size:2rem">📝</div><div><div class="font-bold">Revision Mode</div><div class="text-small text-muted">One-pagers · Flashcards · Mind Maps</div></div>
-          <button class="btn btn-secondary btn-sm">Revise Now →</button>
-        </div>
-        <div class="stat-card" style="cursor:pointer;flex-direction:column;align-items:flex-start;gap:10px" onclick="location.href='pages/case-studies.html'">
-          <div style="font-size:2rem">📋</div><div><div class="font-bold">Case Studies</div><div class="text-small text-muted">12 dilemmas with best solutions</div></div>
-          <button class="btn btn-ghost btn-sm">Practice →</button>
+        <div class="topic-card-footer">
+          <a href="attitude.html" class="topic-card-link">
+            Explore
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;color:var(--text-muted)">
+              <input type="checkbox" class="topic-checkbox" data-topic="attitude" style="accent-color:var(--accent-blue-light)" /> Done
+            </label>
+            <button class="bookmark-btn" data-bookmark="attitude" aria-label="Bookmark Attitude" title="Bookmark">🔖</button>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- BOOKMARKS -->
-    <section class="section" style="padding-top:0">
-      <div class="section-header"><div class="section-title">🔖 Your <span>Bookmarks</span></div></div>
-      <div class="panel-card"><div id="bookmarkList"><p class="text-muted text-small">No bookmarks yet. Click ★ on any topic card.</p></div></div>
-    </section>
-    <div style="height:40px"></div>
+      <!-- Topic 3: Aptitude & Foundational Values -->
+      <div class="topic-card fade-up" data-search="aptitude integrity impartiality objectivity empathy tolerance compassion non-partisanship public service">
+        <div class="topic-card-num">Topic 03</div>
+        <div class="topic-card-icon">🌟</div>
+        <h3 class="topic-card-title">Aptitude & Foundational Values</h3>
+        <p class="topic-card-desc">Integrity, impartiality, objectivity, empathy, tolerance, and dedication to public service — the bedrock of civil service.</p>
+        <div class="topic-card-tags">
+          <span class="badge badge-blue">Civil Service</span>
+          <span class="badge badge-green">Important</span>
+        </div>
+        <div class="topic-card-footer">
+          <a href="aptitude.html" class="topic-card-link">
+            Explore
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;color:var(--text-muted)">
+              <input type="checkbox" class="topic-checkbox" data-topic="aptitude" style="accent-color:var(--accent-blue-light)" /> Done
+            </label>
+            <button class="bookmark-btn" data-bookmark="aptitude" aria-label="Bookmark Aptitude" title="Bookmark">🔖</button>
+          </div>
+        </div>
+      </div>
 
-  </main><!-- end content-area -->
-</div><!-- end page-shell -->
+      <!-- Topic 4: Emotional Intelligence -->
+      <div class="topic-card fade-up" data-search="emotional intelligence EI EQ goleman administration empathy self-awareness">
+        <div class="topic-card-num">Topic 04</div>
+        <div class="topic-card-icon">❤️</div>
+        <h3 class="topic-card-title">Emotional Intelligence</h3>
+        <p class="topic-card-desc">Goleman's EI model: Self-awareness, self-regulation, motivation, empathy, and social skills and their role in administration.</p>
+        <div class="topic-card-tags">
+          <span class="badge badge-blue">Psychology</span>
+          <span class="badge badge-gold">High Weightage</span>
+        </div>
+        <div class="topic-card-footer">
+          <a href="ei.html" class="topic-card-link">
+            Explore
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;color:var(--text-muted)">
+              <input type="checkbox" class="topic-checkbox" data-topic="ei" style="accent-color:var(--accent-blue-light)" /> Done
+            </label>
+            <button class="bookmark-btn" data-bookmark="ei" aria-label="Bookmark EI" title="Bookmark">🔖</button>
+          </div>
+        </div>
+      </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="data/content.js"></script>
-<script src="app.js"></script>
+      <!-- Topic 5: Moral Thinkers -->
+      <div class="topic-card fade-up" data-search="moral thinkers gandhi vivekananda aristotle kant plato bentham utilitarianism dharma">
+        <div class="topic-card-num">Topic 05</div>
+        <div class="topic-card-icon">💡</div>
+        <h3 class="topic-card-title">Contributions of Moral Thinkers</h3>
+        <p class="topic-card-desc">Indian thinkers (Gandhi, Vivekananda, Kautilya) and Western philosophers (Aristotle, Kant, Bentham) and their ethical theories.</p>
+        <div class="topic-card-tags">
+          <span class="badge badge-blue">Philosophy</span>
+          <span class="badge badge-gold">High Weightage</span>
+        </div>
+        <div class="topic-card-footer">
+          <a href="thinkers.html" class="topic-card-link">
+            Explore
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;color:var(--text-muted)">
+              <input type="checkbox" class="topic-checkbox" data-topic="thinkers" style="accent-color:var(--accent-blue-light)" /> Done
+            </label>
+            <button class="bookmark-btn" data-bookmark="thinkers" aria-label="Bookmark Thinkers" title="Bookmark">🔖</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic 6: Public Service Values -->
+      <div class="topic-card fade-up" data-search="public service values ethics governance transparency accountability dedication">
+        <div class="topic-card-num">Topic 06</div>
+        <div class="topic-card-icon">🏛️</div>
+        <h3 class="topic-card-title">Public Service Values & Ethics in Governance</h3>
+        <p class="topic-card-desc">Ethical issues, transparency, accountability, code of conduct, and challenges in governance and administration.</p>
+        <div class="topic-card-tags">
+          <span class="badge badge-blue">Governance</span>
+          <span class="badge badge-green">Important</span>
+        </div>
+        <div class="topic-card-footer">
+          <a href="governance.html" class="topic-card-link">
+            Explore
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;color:var(--text-muted)">
+              <input type="checkbox" class="topic-checkbox" data-topic="governance" style="accent-color:var(--accent-blue-light)" /> Done
+            </label>
+            <button class="bookmark-btn" data-bookmark="governance" aria-label="Bookmark Governance" title="Bookmark">🔖</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic 7: Probity in Governance -->
+      <div class="topic-card fade-up" data-search="probity governance corruption citizen charter information rti work culture">
+        <div class="topic-card-num">Topic 07</div>
+        <div class="topic-card-icon">🔍</div>
+        <h3 class="topic-card-title">Probity in Governance</h3>
+        <p class="topic-card-desc">Concept of probity, anti-corruption measures, right to information, citizen charters, and reforms in work culture.</p>
+        <div class="topic-card-tags">
+          <span class="badge badge-blue">Governance</span>
+          <span class="badge badge-gold">High Weightage</span>
+        </div>
+        <div class="topic-card-footer">
+          <a href="governance.html#probity" class="topic-card-link">
+            Explore
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;color:var(--text-muted)">
+              <input type="checkbox" class="topic-checkbox" data-topic="probity" style="accent-color:var(--accent-blue-light)" /> Done
+            </label>
+            <button class="bookmark-btn" data-bookmark="probity" aria-label="Bookmark Probity" title="Bookmark">🔖</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic 8: Case Studies -->
+      <div class="topic-card fade-up" data-search="case studies ethical dilemmas decision making scenarios answer">
+        <div class="topic-card-num">Topic 08</div>
+        <div class="topic-card-icon">📋</div>
+        <h3 class="topic-card-title">Case Studies</h3>
+        <p class="topic-card-desc">Real-life ethical dilemmas faced by civil servants. Practice decision-making frameworks with model answers.</p>
+        <div class="topic-card-tags">
+          <span class="badge badge-gold">Very Important</span>
+          <span class="badge badge-green">Practice</span>
+        </div>
+        <div class="topic-card-footer">
+          <a href="case-studies.html" class="topic-card-link">
+            Explore
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;color:var(--text-muted)">
+              <input type="checkbox" class="topic-checkbox" data-topic="case-studies" style="accent-color:var(--accent-blue-light)" /> Done
+            </label>
+            <button class="bookmark-btn" data-bookmark="case-studies" aria-label="Bookmark Case Studies" title="Bookmark">🔖</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic 9: PYQ Practice -->
+      <div class="topic-card fade-up" data-search="previous year questions pyq mains answer writing practice upsc">
+        <div class="topic-card-num">Topic 09</div>
+        <div class="topic-card-icon">📝</div>
+        <h3 class="topic-card-title">Previous Year Questions (PYQs)</h3>
+        <p class="topic-card-desc">UPSC Mains GS-IV previous year questions with model answers and answer-writing frameworks for each topic.</p>
+        <div class="topic-card-tags">
+          <span class="badge badge-gold">Must Practice</span>
+          <span class="badge badge-blue">All Years</span>
+        </div>
+        <div class="topic-card-footer">
+          <a href="pyq.html" class="topic-card-link">
+            Explore
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.82rem;color:var(--text-muted)">
+              <input type="checkbox" class="topic-checkbox" data-topic="pyq" style="accent-color:var(--accent-blue-light)" /> Done
+            </label>
+            <button class="bookmark-btn" data-bookmark="pyq" aria-label="Bookmark PYQ" title="Bookmark">🔖</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /topics-grid -->
+
+    <!-- No Results -->
+    <div class="no-results hidden text-center" style="padding:48px;color:var(--text-muted)">
+      <div style="font-size:2.5rem;margin-bottom:12px">🔍</div>
+      <p>No topics match your search. Try a different keyword.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     PROGRESS DASHBOARD
+════════════════════════════════════════════ -->
+<section id="progress" class="section" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
+
+      <div>
+        <div class="section-label mb-4"><span class="dot"></span> Track Your Journey</div>
+        <h2 class="section-title">Progress Dashboard</h2>
+        <p style="color:var(--text-muted);margin-bottom:32px">Your learning progress is automatically saved. Mark topics complete as you study.</p>
+
+        <div class="progress-dashboard">
+          <div class="progress-dashboard-title">
+            <span>📊</span> Overall Progress
+            <span class="badge badge-blue" style="margin-left:auto"><span class="overall-pct">0%</span></span>
+          </div>
+          <div class="overall-progress">
+            <div style="display:flex;justify-content:space-between;font-size:0.83rem;color:var(--text-muted);margin-bottom:6px">
+              <span><span class="completed-count">0</span> of 9 topics completed</span>
+            </div>
+            <div class="overall-bar">
+              <div class="overall-fill" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="progress-topics">
+            <div class="progress-topic" data-topic="ethics-interface">
+              <span class="progress-topic-icon">⚖️</span>
+              <div class="progress-topic-info">
+                <div class="progress-topic-name">Ethics & Human Interface</div>
+                <div class="progress-topic-bar"><div class="progress-topic-fill" style="width:0%"></div></div>
+              </div>
+              <div class="progress-topic-pct">0%</div>
+            </div>
+            <div class="progress-topic" data-topic="attitude">
+              <span class="progress-topic-icon">🧠</span>
+              <div class="progress-topic-info">
+                <div class="progress-topic-name">Attitude</div>
+                <div class="progress-topic-bar"><div class="progress-topic-fill" style="width:0%"></div></div>
+              </div>
+              <div class="progress-topic-pct">0%</div>
+            </div>
+            <div class="progress-topic" data-topic="aptitude">
+              <span class="progress-topic-icon">🌟</span>
+              <div class="progress-topic-info">
+                <div class="progress-topic-name">Aptitude & Foundational Values</div>
+                <div class="progress-topic-bar"><div class="progress-topic-fill" style="width:0%"></div></div>
+              </div>
+              <div class="progress-topic-pct">0%</div>
+            </div>
+            <div class="progress-topic" data-topic="ei">
+              <span class="progress-topic-icon">❤️</span>
+              <div class="progress-topic-info">
+                <div class="progress-topic-name">Emotional Intelligence</div>
+                <div class="progress-topic-bar"><div class="progress-topic-fill" style="width:0%"></div></div>
+              </div>
+              <div class="progress-topic-pct">0%</div>
+            </div>
+            <div class="progress-topic" data-topic="thinkers">
+              <span class="progress-topic-icon">💡</span>
+              <div class="progress-topic-info">
+                <div class="progress-topic-name">Moral Thinkers</div>
+                <div class="progress-topic-bar"><div class="progress-topic-fill" style="width:0%"></div></div>
+              </div>
+              <div class="progress-topic-pct">0%</div>
+            </div>
+            <div class="progress-topic" data-topic="governance">
+              <span class="progress-topic-icon">🏛️</span>
+              <div class="progress-topic-info">
+                <div class="progress-topic-name">Governance & Probity</div>
+                <div class="progress-topic-bar"><div class="progress-topic-fill" style="width:0%"></div></div>
+              </div>
+              <div class="progress-topic-pct">0%</div>
+            </div>
+            <div class="progress-topic" data-topic="case-studies">
+              <span class="progress-topic-icon">📋</span>
+              <div class="progress-topic-info">
+                <div class="progress-topic-name">Case Studies</div>
+                <div class="progress-topic-bar"><div class="progress-topic-fill" style="width:0%"></div></div>
+              </div>
+              <div class="progress-topic-pct">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookmarks Sidebar -->
+      <div>
+        <div class="section-label mb-4"><span class="dot"></span> Saved Topics</div>
+        <h2 class="section-title" style="margin-bottom:8px">Your Bookmarks</h2>
+        <p style="color:var(--text-muted);margin-bottom:32px">Quickly access topics you've saved for later review.</p>
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px">🔖 Bookmarked Topics</div>
+          <div class="bookmarks-list sidebar-nav">
+            <p style="font-size:0.85rem;color:var(--text-muted)">No bookmarks yet. Click the 🔖 icon on any topic.</p>
+          </div>
+          <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border-color)">
+            <a href="quiz.html" class="btn btn-primary" style="width:100%;justify-content:center">✏️ Take Full Quiz</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     THINKERS PREVIEW
+════════════════════════════════════════════ -->
+<section id="thinkers-preview" class="section" aria-labelledby="thinkers-title">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-label"><span class="dot"></span> Philosophy</div>
+      <h2 class="section-title" id="thinkers-title">Key Moral Thinkers</h2>
+      <p class="section-subtitle">Learn from the greatest ethical minds across Indian and Western philosophy.</p>
+    </div>
+
+    <div class="grid grid-4 gap-6" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+
+      <div class="thinker-card fade-up">
+        <div class="thinker-avatar">🕊️</div>
+        <div class="thinker-name">Mahatma Gandhi</div>
+        <div class="thinker-era">Indian | 1869–1948</div>
+        <div class="thinker-theory">Satyagraha, Ahimsa, Sarvodaya — truth and non-violence as foundations of ethical life and governance.</div>
+        <div class="thinker-tags"><span class="badge badge-gold">Non-violence</span><span class="badge badge-blue">Indian</span></div>
+      </div>
+
+      <div class="thinker-card fade-up">
+        <div class="thinker-avatar">📜</div>
+        <div class="thinker-name">Aristotle</div>
+        <div class="thinker-era">Greek | 384–322 BC</div>
+        <div class="thinker-theory">Virtue Ethics — happiness (eudaimonia) achieved through virtuous character and the golden mean.</div>
+        <div class="thinker-tags"><span class="badge badge-blue">Virtue Ethics</span><span class="badge badge-gold">Western</span></div>
+      </div>
+
+      <div class="thinker-card fade-up">
+        <div class="thinker-avatar">⭐</div>
+        <div class="thinker-name">Immanuel Kant</div>
+        <div class="thinker-era">German | 1724–1804</div>
+        <div class="thinker-theory">Categorical Imperative — act only according to that maxim by which you can will it to become a universal law.</div>
+        <div class="thinker-tags"><span class="badge badge-blue">Deontology</span><span class="badge badge-gold">Western</span></div>
+      </div>
+
+      <div class="thinker-card fade-up">
+        <div class="thinker-avatar">🙏</div>
+        <div class="thinker-name">Swami Vivekananda</div>
+        <div class="thinker-era">Indian | 1863–1902</div>
+        <div class="thinker-theory">Service to mankind is service to God (Shiva). Ethics rooted in Karma Yoga and practical Vedanta.</div>
+        <div class="thinker-tags"><span class="badge badge-gold">Vedanta</span><span class="badge badge-blue">Indian</span></div>
+      </div>
+    </div>
+
+    <div class="text-center" style="margin-top:36px">
+      <a href="thinkers.html" class="btn btn-outline btn-lg">Explore All Thinkers →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CASE STUDY PREVIEW
+════════════════════════════════════════════ -->
+<section id="case-preview" class="section" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-label"><span class="dot"></span> Practice</div>
+      <h2 class="section-title">Featured Case Study</h2>
+      <p class="section-subtitle">Practice the decision-making approach used by successful UPSC candidates.</p>
+    </div>
+
+    <div class="case-study-card" style="max-width:820px;margin:0 auto" aria-label="Featured Case Study">
+      <div class="case-study-header">
+        <div class="case-study-meta">⚖️ Ethical Dilemma · Public Administration</div>
+        <div class="case-study-title">The Whistleblower's Dilemma</div>
+      </div>
+      <div class="case-study-body">
+
+        <div class="case-study-section">
+          <div class="case-study-section-label">🔹 Scenario</div>
+          <p style="font-size:0.93rem;color:var(--text-secondary);line-height:1.75">
+            Arjun is a District Collector who discovers that his senior IAS officer has been awarding tenders to a politically connected firm at inflated prices, causing Rs. 50 crore loss to the public exchequer. His senior is close to the Chief Minister. Reporting this could derail his career, transfers, and harm his family. Staying silent makes him complicit. What should Arjun do?
+          </p>
+        </div>
+
+        <div class="case-study-section">
+          <div class="case-study-section-label">🤔 What Would You Do?</div>
+          <div class="options-list">
+            <div class="option-item" data-correct="false" role="button" tabindex="0">
+              <div class="option-badge">A</div>
+              <div class="option-text">Stay silent to protect career and family stability.</div>
+            </div>
+            <div class="option-item" data-correct="false" role="button" tabindex="0">
+              <div class="option-badge">B</div>
+              <div class="option-text">Confront the senior officer directly and demand he stop.</div>
+            </div>
+            <div class="option-item" data-correct="true" role="button" tabindex="0">
+              <div class="option-badge">C</div>
+              <div class="option-text">Report to anti-corruption authorities / CBI using Whistleblowers Protection Act while documenting all evidence.</div>
+            </div>
+            <div class="option-item" data-correct="false" role="button" tabindex="0">
+              <div class="option-badge">D</div>
+              <div class="option-text">Leak the information anonymously to the media.</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="reveal-btn" aria-label="Show best answer explanation">Show Best Answer & Explanation</button>
+
+        <div class="explanation-box" role="region" aria-label="Explanation">
+          <strong style="color:var(--accent-blue-light)">Best Answer: Option C</strong>
+          <div class="model-answer-box" style="margin-top:16px">
+            <div class="model-answer-label">📝 Model Answer Framework</div>
+            <div class="model-answer-text">
+              <strong>Introduction:</strong> This is a case of conflict between personal loyalty, career security, and the constitutional obligation to uphold public interest.<br/><br/>
+              <strong>Ethical Issues:</strong> Corruption, conflict of interest, duty vs. self-interest, probity in governance.<br/><br/>
+              <strong>Values at Stake:</strong> Integrity, accountability, courage of conviction, rule of law.<br/><br/>
+              <strong>Course of Action:</strong> Arjun must document all evidence, report to CBI/ACB under the Whistleblowers Protection Act 2014, and simultaneously intimate the CAG. He should use official channels rather than media (which lacks legal protection) or confrontation (which gives time to destroy evidence). Remaining silent violates his constitutional oath and makes him an abettor.<br/><br/>
+              <strong>Values Upheld:</strong> Probity, accountability, courage, rule of law — exactly what public service demands.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center" style="margin-top:36px">
+      <a href="case-studies.html" class="btn btn-primary btn-lg">Practice 50+ Case Studies →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     ANSWER FRAMEWORK SECTION
+════════════════════════════════════════════ -->
+<section id="framework" class="section" aria-labelledby="framework-title">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+
+      <!-- Left -->
+      <div>
+        <div class="section-label mb-4"><span class="dot"></span> Answer Writing</div>
+        <h2 class="section-title" id="framework-title">UPSC Ethics Answer Framework</h2>
+        <p style="color:var(--text-muted);margin-bottom:28px">Follow this structured approach to write high-scoring answers for GS Paper IV in UPSC Mains.</p>
+
+        <div class="answer-framework">
+          <div class="answer-framework-header">
+            <span class="icon">🏆</span>
+            <span class="title">Standard Answer Writing Framework</span>
+          </div>
+          <div class="answer-framework-body">
+            <div class="framework-step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">Define the Core Concept</div>
+                <div class="step-desc">Start with a crisp definition. Quote thinkers if relevant (e.g., Aristotle, Gandhi). 1–2 sentences.</div>
+              </div>
+            </div>
+            <div class="framework-step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">Identify Ethical Issues</div>
+                <div class="step-desc">List all values in conflict: duty vs. loyalty, public vs. private interest, short-term vs. long-term.</div>
+              </div>
+            </div>
+            <div class="framework-step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">Apply Ethical Theories</div>
+                <div class="step-desc">Reference utilitarian, deontological, or virtue ethics approach to justify your stand.</div>
+              </div>
+            </div>
+            <div class="framework-step">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">Propose Course of Action</div>
+                <div class="step-desc">Provide concrete, legal, and institution-based steps. Always maintain rule of law.</div>
+              </div>
+            </div>
+            <div class="framework-step">
+              <div class="step-num">5</div>
+              <div class="step-content">
+                <div class="step-title">Conclude with Values</div>
+                <div class="step-desc">Tie back to civil service values: integrity, empathy, accountability, impartiality.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Mind Map -->
+      <div>
+        <div class="section-label mb-4"><span class="dot"></span> Visual Learning</div>
+        <h2 class="section-title">Ethics Mind Map</h2>
+        <p style="color:var(--text-muted);margin-bottom:28px">A quick visual overview of how all Ethics concepts interconnect.</p>
+
+        <div class="mindmap-wrap">
+          <div class="mindmap-title">📊 Ethics GS Paper IV — Core Connections</div>
+          <div class="mindmap">
+            <div class="mindmap-center">⚖️ ETHICS GS IV</div>
+            <div class="mindmap-connector"></div>
+            <div class="mindmap-branches">
+              <div class="mindmap-branch">⚖️ Ethics & Morality</div>
+              <div class="mindmap-branch">🧠 Attitude & Aptitude</div>
+              <div class="mindmap-branch">❤️ Emotional IQ</div>
+              <div class="mindmap-branch">💡 Moral Thinkers</div>
+              <div class="mindmap-branch">🏛️ Governance</div>
+              <div class="mindmap-branch">📋 Case Studies</div>
+              <div class="mindmap-branch">🔍 Probity</div>
+              <div class="mindmap-branch">📝 PYQ Practice</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     QUICK QUIZ PREVIEW
+════════════════════════════════════════════ -->
+<section id="quiz-preview" class="section" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-label"><span class="dot"></span> Test Yourself</div>
+      <h2 class="section-title">Quick Ethics Quiz</h2>
+      <p class="section-subtitle">Check your understanding with this 3-question quick quiz.</p>
+    </div>
+
+    <div class="quiz-container" id="quiz-home" style="max-width:680px;margin:0 auto" aria-label="Quick Quiz">
+      <div class="quiz-header">
+        <h3>Ethics Quick Check</h3>
+        <span class="quiz-progress-text">Question 1 of 3</span>
+      </div>
+      <div class="quiz-body">
+        <div class="quiz-question"></div>
+        <div class="quiz-options"></div>
+        <div class="quiz-feedback" role="alert"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-primary quiz-next-btn" onclick="nextQuestion('quiz-home')" disabled>Next Question →</button>
+        </div>
+      </div>
+      <div class="quiz-result" role="region" aria-label="Quiz Result">
+        <div class="result-score-circle">
+          <div class="result-score-num">-/-</div>
+          <div class="result-score-label">Score</div>
+        </div>
+        <h3 style="margin-bottom:8px">Quiz Complete!</h3>
+        <p class="result-score-msg" style="color:var(--text-muted);margin-bottom:24px">Well done!</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-outline" onclick="restartQuiz('quiz-home')">🔄 Try Again</button>
+          <a href="quiz.html" class="btn btn-primary">📝 Full Quiz →</a>
+        </div>
+      </div>
+      <div class="quiz-footer">
+        <div class="quiz-score-bar">
+          <span class="quiz-score-label">Progress</span>
+          <div class="quiz-progress-wrap"><div class="quiz-progress-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-icon">⚖</div>
+          <div class="nav-logo-text">Ethics<span>IQ</span></div>
+        </div>
+        <p>India's most comprehensive UPSC GS Paper IV learning platform. Master Ethics, Integrity & Aptitude with structured content, case studies, and model answers.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Core Topics</div>
+        <div class="footer-links">
+          <a href="ethics-interface.html" class="footer-link">Ethics & Human Interface</a>
+          <a href="attitude.html" class="footer-link">Attitude</a>
+          <a href="aptitude.html" class="footer-link">Aptitude & Values</a>
+          <a href="ei.html" class="footer-link">Emotional Intelligence</a>
+          <a href="thinkers.html" class="footer-link">Moral Thinkers</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Practice</div>
+        <div class="footer-links">
+          <a href="governance.html" class="footer-link">Governance</a>
+          <a href="case-studies.html" class="footer-link">Case Studies</a>
+          <a href="pyq.html" class="footer-link">PYQ Practice</a>
+          <a href="quiz.html" class="footer-link">Topic Quizzes</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <div class="footer-links">
+          <a href="#framework" class="footer-link">Answer Framework</a>
+          <a href="thinkers.html#mindmap" class="footer-link">Mind Maps</a>
+          <a href="#progress" class="footer-link">Progress Tracker</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 EthicsIQ — UPSC GS Paper IV Platform. For educational purposes only.</div>
+      <div style="font-size:0.83rem;color:var(--text-muted)">Built for UPSC Aspirants 🇮🇳</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Quiz Data -->
+<script>
+window.QUIZ_DATA = {
+  'quiz-home': [
+    {
+      question: "According to Aristotle, what is the highest form of happiness achievable by humans through ethical living?",
+      options: ["Pleasure (Hedone)", "Eudaimonia (Flourishing)", "Ataraxia (Tranquility)", "Aponia (Freedom from pain)"],
+      correct: 1,
+      explanation: "Aristotle defined Eudaimonia as the highest human good — achieved through virtue, reason, and living in accordance with our nature."
+    },
+    {
+      question: "The 'Categorical Imperative' — 'Act only according to that maxim by which you can will it to become a universal law' — was proposed by:",
+      options: ["John Stuart Mill", "Jeremy Bentham", "Immanuel Kant", "Mahatma Gandhi"],
+      correct: 2,
+      explanation: "Immanuel Kant's Categorical Imperative is the central concept of deontological ethics — actions must be driven by universal duty, not consequences."
+    },
+    {
+      question: "Which of the following BEST defines 'Probity in Governance'?",
+      options: ["Strict adherence to political party directives", "High standards of integrity, transparency, and accountability in public administration", "Ensuring maximum revenue collection by the government", "Following orders of superiors without question"],
+      correct: 1,
+      explanation: "Probity refers to complete and confirmed integrity — it encompasses transparency, accountability, and ethical conduct in all governmental functions."
+    }
+  ]
+};
+</script>
+
+<script src="script.js"></script>
+
 </body>
 </html>

@@ -1,103 +1,273 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Ethics Quiz Engine | UPSC GS Paper IV</title>
-<meta name="description" content="20-question UPSC Ethics MCQ quiz with timer, explanations, and score tracking. Test your GS Paper IV preparation."/>
-<link rel="stylesheet" href="style.css"/>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Quiz — EthicsIQ UPSC</title>
+  <meta name="description" content="Comprehensive UPSC Ethics quiz covering all GS Paper IV topics. Test your ethics knowledge with instant feedback." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✏️</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #reading-progress{position:fixed;top:0;left:0;height:3px;z-index:9999;background:linear-gradient(90deg,#2451a3,#c9a227);width:0%;}
+    .quiz-topic-select { display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:40px; }
+    .topic-select-card { background:var(--bg-card);border:2px solid var(--border-color);border-radius:var(--radius-md);padding:20px;text-align:center;cursor:pointer;transition:var(--transition); }
+    .topic-select-card:hover,.topic-select-card.active { border-color:var(--accent-blue-light);background:rgba(79,123,222,0.07); }
+    .topic-select-card .icon { font-size:2rem;margin-bottom:10px; }
+    .topic-select-card .name { font-size:0.88rem;font-weight:600;color:var(--text-primary); }
+    .topic-select-card .count { font-size:0.78rem;color:var(--text-muted);margin-top:4px; }
+  </style>
 </head>
 <body>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-logo"><div class="logo-icon">⚖️</div><div><div class="logo-text">Ethics Platform</div><div class="logo-sub">UPSC GS Paper IV</div></div></div>
-  <nav class="sidebar-nav">
-    <div class="nav-section-label">Navigation</div>
-    <div class="nav-item" data-href="index.html"><span class="nav-icon">🏠</span> Dashboard</div>
-    <div class="nav-item active"><span class="nav-icon">❓</span> Quiz Engine</div>
-    <div class="nav-item" data-href="revision.html"><span class="nav-icon">📝</span> Revision Mode</div>
-    <div class="nav-section-label" style="margin-top:8px">Topics</div>
-    <div class="nav-item" data-href="pages/ethics-human-interface.html"><span class="nav-icon">⚖️</span> Ethics & Human Interface</div>
-    <div class="nav-item" data-href="pages/human-values.html"><span class="nav-icon">💎</span> Human Values</div>
-    <div class="nav-item" data-href="pages/attitude.html"><span class="nav-icon">🧭</span> Attitude</div>
-    <div class="nav-item" data-href="pages/emotional-intelligence.html"><span class="nav-icon">🧠</span> Emotional Intelligence</div>
-    <div class="nav-item" data-href="pages/moral-thinkers.html"><span class="nav-icon">📜</span> Moral Thinkers</div>
-    <div class="nav-item" data-href="pages/probity-governance.html"><span class="nav-icon">🔍</span> Probity in Governance</div>
-    <div class="nav-item" data-href="pages/case-studies.html"><span class="nav-icon">📋</span> Case Studies</div>
-  </nav>
-  <div class="sidebar-footer"><div class="overall-progress"><span>Overall Progress</span><span id="overallPct">0%</span></div><div class="overall-bar"><div class="overall-fill"></div></div></div>
-</aside>
+<div id="reading-progress"></div>
 
-<header class="topbar">
-  <button class="topbar-btn menu-btn" id="menuBtn">☰</button>
-  <div class="topbar-title">Ethics <span>Quiz Engine</span></div>
-  <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…"/><div class="search-results" id="searchResults"></div></div>
-  <button class="topbar-btn" id="themeBtn">☀️</button>
-</header>
-
-<main class="main-content">
-  <div class="page-hero" style="--hero-glow:hsla(250,70%,60%,0.12);padding-bottom:28px">
-    <div class="breadcrumb"><a href="index.html">Home</a> › <span>Quiz Engine</span></div>
-    <h1>❓ Ethics Quiz Engine</h1>
-    <p class="page-hero-sub">20 MCQs covering all GS Paper IV topics. 45-second timer per question. Full explanations after each answer.</p>
-    <div class="page-hero-tags">
-      <span class="tag">20 Questions</span>
-      <span class="tag green">With Explanations</span>
-      <span class="tag amber">45s Timer</span>
+<nav id="navbar">
+  <div class="container"><div class="navbar-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">⚖</div><div class="nav-logo-text">Ethics<span>IQ</span></div></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="ethics-interface.html" class="nav-link">Ethics</a>
+      <a href="attitude.html" class="nav-link">Attitude</a>
+      <a href="aptitude.html" class="nav-link">Aptitude</a>
+      <a href="ei.html" class="nav-link">Emotional IQ</a>
+      <a href="thinkers.html" class="nav-link">Thinkers</a>
+      <a href="governance.html" class="nav-link">Governance</a>
+      <a href="case-studies.html" class="nav-link">Cases</a>
+      <a href="quiz.html" class="nav-link active">Quiz</a>
     </div>
-  </div>
-
-  <!-- SCORE HISTORY -->
-  <div style="padding:24px 40px 0" id="scoreHistoryWrap">
-    <div class="panel-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px" id="scoreHistory">
-      <div style="font-size:0.9rem;font-weight:700">📊 Past Scores</div>
-      <div id="pastScoresList" style="display:flex;gap:8px;flex-wrap:wrap;font-size:0.75rem;color:var(--text2)">Loading…</div>
-      <button class="btn btn-primary btn-sm" onclick="document.getElementById('quizContainer').scrollIntoView({behavior:'smooth'})">Start Quiz ↓</button>
+    <div class="nav-actions">
+      <button class="theme-toggle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="hamburger"><span></span><span></span><span></span></button>
     </div>
-  </div>
+  </div></div>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html" class="nav-link">🏠 Home</a>
+  <a href="case-studies.html" class="nav-link">📋 Cases</a>
+  <a href="quiz.html" class="nav-link">✏️ Quiz</a>
+  <div style="margin-top:16px"><button class="theme-toggle" style="width:100%;border-radius:12px;height:44px">Toggle Theme</button></div>
+</div>
 
-  <!-- TIPS BOX -->
-  <div style="padding:16px 40px 0">
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
-      <div class="stat-card"><div class="stat-icon" style="background:hsla(250,70%,60%,0.15)">⏱</div><div><div class="stat-val gradient-text">45s</div><div class="stat-lbl">Per Question</div></div></div>
-      <div class="stat-card"><div class="stat-icon" style="background:hsla(165,70%,48%,0.15)">✅</div><div><div class="stat-val" style="color:var(--accent)">20</div><div class="stat-lbl">Total Questions</div></div></div>
-      <div class="stat-card"><div class="stat-icon" style="background:hsla(35,90%,58%,0.15)">💡</div><div><div class="stat-val" style="color:var(--accent2)">100%</div><div class="stat-lbl">Explanations</div></div></div>
-      <div class="stat-card"><div class="stat-icon" style="background:hsla(280,65%,55%,0.15)">📈</div><div><div class="stat-val" style="color:hsl(280,65%,70%)">Auto</div><div class="stat-lbl">Score Saved</div></div></div>
-    </div>
+<!-- Header -->
+<div style="padding:100px 0 48px;background:linear-gradient(135deg,var(--bg-secondary),var(--bg-primary));border-bottom:1px solid var(--border-color)">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span class="current">Quiz</span></div>
+    <div class="section-label mb-4"><span class="dot"></span> Practice</div>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:12px">UPSC Ethics Full Quiz</h1>
+    <p style="color:var(--text-muted);font-size:1.05rem">20 questions covering all topics. Instant feedback with explanations. Track your score.</p>
   </div>
+</div>
 
-  <!-- QUIZ CONTAINER -->
-  <div class="quiz-shell">
-    <div id="quizContainer" style="min-height:400px">
-      <!-- Injected by app.js -->
-      <div style="text-align:center;padding:60px 20px;color:var(--text2)">
-        <div style="font-size:3rem;margin-bottom:16px">⏳</div>
-        <div style="font-size:1rem">Loading quiz…</div>
+<div class="section">
+  <div class="container" style="max-width:800px">
+
+    <!-- Quiz Stats Bar -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px">
+      <div class="card text-center">
+        <div style="font-size:2rem;font-weight:800;color:var(--accent-blue-light)" id="stat-total">20</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">Total Questions</div>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:2rem;font-weight:800;color:#22c55e" id="stat-correct">0</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">Correct Answers</div>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:2rem;font-weight:800;color:var(--accent-gold)" id="stat-score">0%</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">Your Score</div>
       </div>
     </div>
+
+    <!-- Quiz Container -->
+    <div class="quiz-container" id="quiz-full">
+      <div class="quiz-header">
+        <h3>UPSC Ethics — Complete Quiz</h3>
+        <span class="quiz-progress-text">Question 1 of 20</span>
+      </div>
+      <div class="quiz-body">
+        <div style="margin-bottom:16px">
+          <div style="height:4px;background:var(--bg-secondary);border-radius:50px;overflow:hidden">
+            <div id="quiz-overall-bar" style="height:100%;background:linear-gradient(90deg,var(--accent-blue-mid),var(--accent-gold));border-radius:50px;width:0%;transition:width 0.5s ease"></div>
+          </div>
+        </div>
+        <div class="badge badge-blue" id="quiz-topic-badge" style="margin-bottom:16px">Ethics & Human Interface</div>
+        <div class="quiz-question"></div>
+        <div class="quiz-options"></div>
+        <div class="quiz-feedback" role="alert"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-outline" id="quiz-skip-btn" onclick="skipQuestion()">Skip</button>
+          <button class="btn btn-primary quiz-next-btn" onclick="nextQuestion('quiz-full')" disabled>Next Question →</button>
+        </div>
+      </div>
+      <div class="quiz-result" style="padding:48px 28px;text-align:center">
+        <div class="result-score-circle">
+          <div class="result-score-num">-/-</div>
+          <div class="result-score-label">Score</div>
+        </div>
+        <h3 style="margin:20px 0 8px">Quiz Complete! 🎉</h3>
+        <p class="result-score-msg" style="color:var(--text-muted);margin-bottom:32px"></p>
+        <div style="max-width:400px;margin:0 auto 32px">
+          <div style="background:var(--bg-secondary);border-radius:12px;padding:20px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div><div style="font-size:1.6rem;font-weight:800;color:#22c55e" id="final-correct">0</div><div style="font-size:0.8rem;color:var(--text-muted)">Correct</div></div>
+              <div><div style="font-size:1.6rem;font-weight:800;color:#ef4444" id="final-wrong">0</div><div style="font-size:0.8rem;color:var(--text-muted)">Incorrect</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-outline" onclick="restartQuiz('quiz-full');resetStats()">🔄 Try Again</button>
+          <a href="case-studies.html" class="btn btn-primary">📋 Practice Cases →</a>
+          <a href="index.html" class="btn btn-gold">🏠 Home</a>
+        </div>
+      </div>
+      <div class="quiz-footer">
+        <div class="quiz-score-bar">
+          <span class="quiz-score-label">Overall</span>
+          <div class="quiz-progress-wrap"><div class="quiz-progress-fill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz History -->
+    <div class="card" style="margin-top:32px" id="quiz-history-card">
+      <div style="font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;justify-content:space-between">
+        📊 Your Quiz History
+        <button class="btn btn-ghost btn-sm" onclick="clearHistory()">Clear</button>
+      </div>
+      <div id="quiz-history-list">
+        <p style="font-size:0.85rem;color:var(--text-muted)">No quiz history yet. Complete the quiz above to see your results here.</p>
+      </div>
+    </div>
+
   </div>
+</div>
 
-  <div style="height:40px"></div>
-</main>
+<footer id="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 EthicsIQ · <a href="index.html" style="color:var(--accent-blue-light)">Home</a></div>
+    </div>
+  </div>
+</footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="data/content.js"></script>
-<script src="app.js"></script>
 <script>
-  // Load past scores
-  const scores = JSON.parse(localStorage.getItem('ethics-quiz-scores') || '[]');
-  const list = document.getElementById('pastScoresList');
-  if (list) {
-    if (scores.length === 0) {
-      list.textContent = 'No attempts yet — take your first quiz!';
-    } else {
-      list.innerHTML = scores.slice(-5).reverse().map(s =>
-        `<span style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-full);padding:3px 10px">
-          ${s.date}: <strong style="color:${s.pct>=70?'var(--accent)':s.pct>=50?'var(--accent2)':'var(--danger)'}">${s.pct}%</strong>
-        </span>`
-      ).join('');
+const topicBadges = [
+  'Ethics & Human Interface','Ethics & Human Interface','Ethics & Human Interface',
+  'Attitude','Attitude',
+  'Aptitude & Values','Aptitude & Values',
+  'Emotional Intelligence','Emotional Intelligence',
+  'Moral Thinkers','Moral Thinkers','Moral Thinkers','Moral Thinkers',
+  'Governance & Probity','Governance & Probity',
+  'Case Studies','Case Studies','Case Studies',
+  'PYQ Practice','PYQ Practice'
+];
+
+window.QUIZ_DATA = {
+  'quiz-full': [
+    // Ethics & Human Interface
+    { question:"Which of the following BEST defines 'Ethics'?", options:["A set of laws enforced by the state","The branch of philosophy dealing with moral principles of right and wrong conduct","The study of human psychology and behavior","The social norms of a community"], correct:1, explanation:"Ethics is moral philosophy — the systematic study of right and wrong conduct, values, and character." },
+    { question:"Which of these statements correctly distinguishes Ethics from Morality?", options:["Ethics is subjective; morality is objective","Ethics is universal and reason-based; morality is culture-specific and custom-based","Morality is broader than ethics","Ethics applies only to professionals; morality applies to everyone"], correct:1, explanation:"Ethics derives from reason and philosophy; morality from culture, religion, and custom. Ethics can conflict with morality (e.g., caste morality vs. ethical equality)." },
+    { question:"In the 'Determinants of Ethics', which factor comes FIRST chronologically in a person's ethical development?", options:["Legal framework","Peer groups","Family upbringing","Religious institutions"], correct:2, explanation:"Family is the primary agent of socialization — the first school of ethics. Values absorbed in childhood form the foundational moral architecture." },
+    // Attitude
+    { question:"Which component of attitude refers to emotional feelings (like or dislike) toward an object?", options:["Cognitive component","Behavioral component","Affective component","Evaluative component"], correct:2, explanation:"The ABC model: Affective (feeling), Behavioral (action tendency), Cognitive (belief/knowledge). Affective is the emotional response." },
+    { question:"Which persuasion technique works by establishing credibility before making a request (e.g., introducing credentials)?", options:["Foot-in-the-door","Elaboration Likelihood Model","Source credibility","Door-in-the-face"], correct:2, explanation:"Source credibility (expertise + trustworthiness) is a key peripheral route of persuasion — we are more easily influenced by credible sources." },
+    // Aptitude & Values
+    { question:"The principle that a government official should not allow personal interests to affect official duties is called:", options:["Neutrality","Non-partisanship","Impartiality","Objectivity"], correct:2, explanation:"Impartiality means treating all persons equally, without favor or prejudice based on personal interest, relationship, or political affiliation." },
+    { question:"Which civil service value ensures that officials make decisions based on merit and evidence, not assumptions?", options:["Integrity","Empathy","Objectivity","Compassion"], correct:2, explanation:"Objectivity requires evidence-based, merit-driven decision-making, free from bias, assumptions, or external pressure." },
+    // Emotional Intelligence
+    { question:"Daniel Goleman's EI model includes which of the following five competencies?", options:["IQ, Memory, Logic, Analysis, Creativity","Self-awareness, Self-regulation, Motivation, Empathy, Social Skills","Perception, Facilitation, Understanding, Management, Expression","Courage, Clarity, Commitment, Compassion, Communication"], correct:1, explanation:"Goleman's 5 competencies: Self-awareness, Self-regulation, Motivation, Empathy, Social Skills. These predict leadership success better than IQ alone." },
+    { question:"A civil servant who can recognize their own emotional state and not allow it to cloud judgment is demonstrating:", options:["Empathy","Social Skills","Self-awareness","Motivation"], correct:2, explanation:"Self-awareness — the ability to recognize and understand one's own emotions, strengths, weaknesses, and drives — is the foundation of emotional intelligence." },
+    // Moral Thinkers
+    { question:"Aristotle's concept of the 'Golden Mean' proposes that virtue lies:", options:["In the maximum expression of any quality","Between two extremes of deficiency and excess","In absolute adherence to divine commands","In whatever maximizes social happiness"], correct:1, explanation:"The Golden Mean: e.g., Courage = mean between Cowardice (deficiency) and Recklessness (excess). Virtue is the moderate position between two extremes." },
+    { question:"Kant's second formulation of the Categorical Imperative states:", options:["Maximize the greatest good for the greatest number","Act according to nature's laws","Always treat persons as ends in themselves, never merely as means","The king's duty is the welfare of his people"], correct:2, explanation:"Kant's 'Humanity Formulation': Never use people purely as tools for your purposes. Every person has inherent dignity and rational autonomy." },
+    { question:"The term 'Sarvodaya', adopted by Gandhi from John Ruskin, means:", options:["Victory of truth","Non-violence in all forms","Welfare of all / Rise of all","Trusteeship of wealth"], correct:2, explanation:"Sarvodaya = 'Sarva' (all) + 'Udaya' (rise/welfare). Gandhi translated Ruskin's 'Unto This Last' as Sarvodaya — welfare of the weakest must be the goal of all development." },
+    { question:"Which philosopher proposed the 'Veil of Ignorance' to argue for a just society?", options:["Immanuel Kant","John Rawls","Jeremy Bentham","G.W.F. Hegel"], correct:1, explanation:"John Rawls (A Theory of Justice, 1971): Behind a veil of ignorance — not knowing your social position — rational people would choose a society with maximum protection for the worst-off." },
+    // Governance & Probity
+    { question:"Which of the Nolan Committee's Seven Principles of Public Life primarily concerns making decisions based on merit?", options:["Selflessness","Integrity","Objectivity","Accountability"], correct:2, explanation:"Objectivity (Nolan Principle 3): In carrying out public business, choices must be made on merit. Appointments and contracts must not be influenced by personal favor." },
+    { question:"According to the Prevention of Corruption Act, which of the following would constitute 'undue advantage'?", options:["A legal salary increase","A gift of Rs. 5 crore to an official in exchange for a government tender","An official receiving a pension","A salary bonus mandated by service rules"], correct:1, explanation:"Under the PCA 2018, receiving or agreeing to receive any gratification other than legal remuneration for performing public duties constitutes corruption." },
+    // Case Studies
+    { question:"An IAS officer discovers financial irregularities by a senior. The MOST appropriate first step is:", options:["Resign in protest","Leak to media for public accountability","Document evidence and report through official channels (Whistleblowers Protection Act)","Transfer the case file to another department"], correct:2, explanation:"The Whistleblowers Protection Act 2014 provides the proper legal framework — document and report through official channels (CVC/CBI). Media leaks bypass due process." },
+    { question:"When a civil servant faces a conflict between personal loyalty (helping a relative) and public duty, the ethical choice is to:", options:["Balance both — help the relative a little","Always prioritize family, as they are more vulnerable","Recuse oneself from the matter and follow due process impartially","Delay the decision until the relative withdraws the request"], correct:2, explanation:"The Prevention of Conflicts of Interest rules require mandatory disclosure and recusal. Even well-intentioned favoritism creates an appearance of partiality that undermines institutional integrity." },
+    { question:"In an emergency where resources are scarce (e.g., hospital beds), which ethical principle guides fair allocation?", options:["Seniority-based priority","First-come, first-served","Random lottery for fairness","Triage based on severity of medical need"], correct:3, explanation:"Medical triage (severity-based allocation) is globally accepted as the most ethical system in scarcity — it maximizes lives saved based on clinical urgency, not social status." },
+    // PYQ Style
+    { question:"The 2023 UPSC asked about Potter Stewart's quote: 'Ethics is knowing the difference between what you have a right to do and what is right to do.' This illustrates:", options:["That ethics and law are identical","That legal rights set the ceiling of ethical behavior","That ethical obligations often go beyond legal entitlements","That morality is superior to law in all cases"], correct:2, explanation:"The quote captures the distinction: law defines your rights (entitlement); ethics demands you ask what you *ought* to do — which often requires going beyond minimum legal compliance." },
+    { question:"The concept of 'Probity' in governance most closely means:", options:["Efficiency in achieving targets","Complete and confirmed integrity and uprightness in conduct","Strict obedience to superiors","Neutrality on political matters"], correct:1, explanation:"Probity derives from Latin 'probitas' (uprightness/honesty). In governance, it encompasses complete integrity, transparency, accountability, and ethical conduct in all functions." }
+  ]
+};
+
+// Extend next question to update topic badge & stats
+const originalNext = window.nextQuestion;
+window.nextQuestion = function(quizId) {
+  if (quizId === 'quiz-full') {
+    const quiz = window.quizzes?.[quizId];
+    if (quiz) {
+      const nextIdx = quiz.current + 1;
+      const badge = document.getElementById('quiz-topic-badge');
+      if (badge && topicBadges[nextIdx]) badge.textContent = topicBadges[nextIdx];
+      const bar = document.getElementById('quiz-overall-bar');
+      if (bar) bar.style.width = `${((nextIdx) / 20) * 100}%`;
     }
   }
+  originalNext(quizId);
+};
+
+function skipQuestion() {
+  const quiz = window.quizzes?.['quiz-full'];
+  if (quiz) { quiz.answered = true; document.querySelector('#quiz-full .quiz-next-btn').disabled = false; }
+  nextQuestion('quiz-full');
+}
+
+function resetStats() {
+  document.getElementById('stat-correct').textContent = '0';
+  document.getElementById('stat-score').textContent = '0%';
+  document.getElementById('quiz-overall-bar').style.width = '0%';
+  const badge = document.getElementById('quiz-topic-badge');
+  if (badge) badge.textContent = topicBadges[0];
+}
+
+function clearHistory() {
+  localStorage.removeItem('ethics-quiz-history');
+  document.getElementById('quiz-history-list').innerHTML = '<p style="font-size:0.85rem;color:var(--text-muted)">History cleared.</p>';
+}
+
+function loadHistory() {
+  const history = JSON.parse(localStorage.getItem('ethics-quiz-history') || '{}');
+  const list = document.getElementById('quiz-history-list');
+  const entries = Object.entries(history);
+  if (!entries.length) return;
+  list.innerHTML = entries.map(([id, data]) => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-color);font-size:0.87rem">
+      <span style="color:var(--text-secondary)">${id.replace('quiz-','').toUpperCase()}</span>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span style="color:${data.pct>=70?'#22c55e':data.pct>=50?'#f59e0b':'#ef4444'};font-weight:700">${data.score}/${data.total} (${data.pct}%)</span>
+        <span style="color:var(--text-muted);font-size:0.78rem">${new Date(data.date).toLocaleDateString()}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Update stats when quiz result shown
+const origShowResult = window.showQuizResult;
+window.showQuizResult = function(quizId) {
+  origShowResult(quizId);
+  if (quizId === 'quiz-full') {
+    const quiz = window.quizzes?.[quizId];
+    if (quiz) {
+      const correct = quiz.score;
+      const wrong = quiz.questions.length - correct;
+      const pct = Math.round((correct/quiz.questions.length)*100);
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-score').textContent = pct + '%';
+      document.getElementById('quiz-overall-bar').style.width = '100%';
+      const finalC = document.getElementById('final-correct');
+      const finalW = document.getElementById('final-wrong');
+      if (finalC) finalC.textContent = correct;
+      if (finalW) finalW.textContent = wrong;
+      setTimeout(loadHistory, 500);
+    }
+  }
+};
+
+document.addEventListener('DOMContentLoaded', loadHistory);
 </script>
+<script src="script.js"></script>
 </body>
 </html>
